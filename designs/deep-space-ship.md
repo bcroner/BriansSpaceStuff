@@ -1,0 +1,67 @@
+# BSS-N: nuclear deep-space ship
+
+A crew ship assembled and fuelled in orbit. It never lands on Earth.
+
+## Main engine: nuclear thermal
+
+A reactor heats hydrogen, and the hydrogen leaves through a nozzle.
+
+| | |
+|---|---|
+| Engines | 3 of 110 kN each, on swivels for steering |
+| Specific impulse | 900 s |
+| Total heat into the jet | about 1,460 MW |
+| Departure mass | 400 t |
+| Hydrogen for 4.5 km/s | 160 t |
+| Burn time | 71 min |
+| Payload | 192 t, including crew quarters |
+| Uranium actually split in that burn | about 76 g |
+
+Payload share of departure mass:
+
+| Speed change | Methane/oxygen | Hydrogen/oxygen | BSS-N |
+|---|---|---|---|
+| 4.5 km/s | 25 % | 30 % | 48 % |
+| 6.0 km/s | 15 % | 18 % | 37 % |
+| 9.0 km/s | 3 % | 4 % | 19 % |
+
+The assumed tank and engine masses are 5 %, 10 % and 20 % of propellant for tanks, and 1 %, 1 % and 4 % of departure mass for engines.
+
+## Fuel: mostly uranium-238
+
+U-238 splits only when hit by fast neutrons, and it absorbs too many of them to keep a chain reaction going alone. The fuel is therefore just under 20 % U-235, with the rest almost entirely U-238. That is the upper limit of the low-enriched class, which avoids weapons-grade material.
+
+Safety rules for the concept:
+
+- The reactor launches unused, so it is only mildly radioactive. It first starts in a high orbit.
+- It must stay shut down if it falls into water or is crushed in a launch accident.
+- A shadow shield and the hydrogen tank sit between the reactor and the crew.
+- After use it is parked in a long-lived orbit, never returned to Earth.
+
+## Dark matter test bay
+
+Astronomers infer dark matter from gravity, but nobody has detected a particle of it or found a way to push on it.
+
+The model gives the ceiling, using the usual local density estimate of 0.4 GeV/cm3 and 230 km/s. Catching every particle over one square kilometre would give 38 micronewtons, less than the weight of a grain of rice. Real capture is far lower, since dark matter passes through ordinary matter.
+
+The nose therefore carries an experiment bay with a standard power and data connector. If a dark matter effect is ever found, it can be tested there without redesigning the ship.
+
+## Crew protection
+
+| Threat | Protection |
+|---|---|
+| Debris under about 1.5 cm | Layered shield: outer sheet, fabric layers, 5 mm inner wall, 20 cm gap. The estimate is 19 mm aluminium at 7 km/s and 15 mm at 14 km/s, head-on |
+| Larger tracked debris | Steer around it |
+| Solar storms | Magnet plus a shelter ringed with the ship's water |
+| Cosmic rays | Partly reduced by the magnet. Shorter trips help most |
+
+**Why the magnet cannot stop debris.** A 1 g aluminium fragment at 10 km/s carries 50 kJ. Crossing the edge of a 10 T field costs it at most 28 J. Nonmetal fragments feel almost nothing.
+
+**What the magnet can do.** Radiation particles are charged. Bending a 100 MeV solar proton takes 1.5 T·m of field, and a 1 GeV cosmic ray takes 5.7 T·m. The coil must keep the field low inside the cabin. Its mass is not yet estimated and is not separated out from the 192 t payload.
+
+## What could sink it
+
+- No nuclear thermal engine has flown. The US ground-tested them until 1973.
+- A 71 min burn is longer than the roughly one-hour full-power runs of that era, so fuel life is a central problem.
+- Hydrogen boils off over months and needs active cooling.
+- Launching a reactor needs government approval.
