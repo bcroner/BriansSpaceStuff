@@ -29,13 +29,16 @@ A free 20 kHz wave is 15 km long, far too big to launch from a small antenna. So
 
 | | |
 |---|---|
-| Coils | 12, each 120 mm across, 20 turns, 0.34 kg of copper |
-| Current and voltage | 25 A and about 210 V in each coil |
-| Peak field in one coil | about 7 millitesla |
-| Heat lost in the coils | 215 W |
-| Left for pushing | about 685 W of each 1,000 W |
+| Coils | 12 flat copper plates, each 120 mm across with a 40 mm centre hole |
+| Each plate | Cut into a 20-turn spiral, four 0.5 mm layers, 0.15 kg of copper |
+| Current and voltage | 25 A and about 104 V in each plate |
+| Peak field in one plate | about 12 millitesla |
+| Heat lost in the plates | about 320 W, allowing half as much again for current crowding |
+| Left for pushing | about 580 W of each 1,000 W |
 | Can | Sealed aluminium, 3 mm thick, with a ferrite liner |
 | Mass | about 15 kg with battery |
+
+The plates sit face-on to the direction of push, and dark matter streams straight through them. They must be spirals, not uncut discs: a 20 kHz field fades by 63 % in half a millimetre of copper, so an uncut disc would block the wave from its neighbours.
 
 The battery and electronics ride inside the can, so no cable touches it. Commands go by infrared light.
 
@@ -53,8 +56,9 @@ The battery and electronics ride inside the can, so no cable touches it. Command
 
 | Part | Quantity |
 |---|---|
-| Litz-wire coil, 20 turns, 120 mm, in four segments | 12 |
-| Film capacitors to tune each coil to 20 kHz, rated 1,000 V | 12 sets |
+| Flat spiral copper plate, 20 turns, 120 mm, four layers, in four segments | 12 |
+| Thin insulating sheet between layers | 1 set |
+| Film capacitors to tune each coil to 20 kHz, rated 630 V AC or more | 12 sets |
 | Transistor bridge driver, 20 kHz | 12 |
 | Microcontroller that sets the timing of all 12 | 1 |
 | Battery, 48 V, able to give 1 kW for 10 seconds, with fuse and cutoff | 1 |
@@ -108,7 +112,7 @@ The same coil layout, built for higher current, hangs at one end of a 1 m beam w
 
 | Source | Uncontrolled, micronewtons | Controlled | How |
 |---|---|---|---|
-| The wave pushing on the chamber's metal | 650 | 0.03 | Aluminium can around the engine |
+| The wave pushing on the chamber's metal | 130 | 0.01 | Aluminium can around the engine |
 | Earth's magnetic field on battery wiring | 26 | 0.005 | Twisted pairs, magnetic shield |
 | Leftover gas on warm walls | 25 | 0.13 | Pump to 0.0001 Pa |
 | Parts shifting as they warm | 0.8 | 0.04 | Careful levelling |
@@ -126,24 +130,40 @@ The first line matters most. A moving magnetic wave pushes on any metal nearby, 
 
 **Pass:** at least 0.8 micronewtons at 10 kW, reversing with the wave, absent when it stands still and turning with the engine. Then a second laboratory repeats it.
 
-## One question the sealed can raises
+## What the model predicts
 
-At 20 kHz, 3 mm of aluminium cuts the wave about 150 times, so the wave stays in the can. The engine can then only push dark matter that passes through metal and into the can.
+**Prediction, recorded 23 December 2026:** in the BDECAD model, the dark matter this engine pushes on passes freely through any metal, including the can and the coil plates. The sealed test is therefore a fair test of the engine. The can is not a valid excuse for a zero result.
 
-If the model says the engine needs loose charged particles instead, use an open engine in stage 2 with a measured plasma around it. That version is expected to push, as known plasma thrusters do. The claim would be tested by whether it pushes **more** than the measured plasma explains.
+Two things follow that the model still has to explain:
 
-**Decide which kind the model predicts before running anything.**
+1. **Grip.** The dark matter must ignore the atoms in metal yet be caught by a magnetic wave of about 12 millitesla.
+2. **Two kinds.** Electrons also count as dark matter in the model, but 3 mm of aluminium stops ordinary electrons. The kind that passes through metal must be a different kind.
+
+## How much dark matter the push needs
+
+A wave can only throw what is there. At most, thrust is density times plate area times wave speed squared.
+
+| Case | Least density, kg per cubic metre |
+|---|---|
+| Stage 1 pass mark | 0.00000003 |
+| Stage 1 at the level BSS-V needs | 0.0000005 |
+| BSS-V starting out, 5 m plates | 0.007 |
+| BSS-VA in cruise, 2 m plates | 0.06 |
+
+For scale, air at sea level is 1.2. The usual astronomers' figure for their own dark matter near Earth is about 0.0000000000000000000007. **The hardest number to get past:** planets would drift off their predicted paths if much unseen matter lay between them. [Tracking of planets and spacecraft](https://arxiv.org/pdf/1308.6416) limits it near Earth's orbit to 0.00000000000000014 kg per cubic metre. The stage 1 pass mark needs about 200 million times more than that. The model must say why this matter would not show up in the planets' motion, for example by having no ordinary gravity.
+
+The model needs to supply a density at least as large as the table, or the engine cannot reach that push however strong its grip.
 
 ## Safety
 
-- **High voltage:** the tuned coils carry about 210 V in stage 1 and more in stage 2, enough to kill. Capacitors stay charged after power is off. Fit bleed resistors, and cut the power when the lid opens.
-- **Magnetic field:** low frequency does not make it harmless. At 20 kHz, strong fields can trigger nerves and heat rings, tools and other metal. The [ICNIRP 2010 limits](https://neuron.yale.edu/ftp/ted/tmp/ICNIRP2010.pdf) are 27 microtesla for the public and 100 for workers. The estimate at 0.4 m is about 18 bare and 0.1 through the can. Measure it.
+- **High voltage:** the tuned coils carry about 104 V in stage 1 and more in stage 2, enough to kill. Capacitors stay charged after power is off. Fit bleed resistors, and cut the power when the lid opens.
+- **Magnetic field:** low frequency does not make it harmless. At 20 kHz, strong fields can trigger nerves and heat rings, tools and other metal. The [ICNIRP 2010 limits](https://neuron.yale.edu/ftp/ted/tmp/ICNIRP2010.pdf) are 27 microtesla for the public and 100 for workers. The estimate at 0.4 m is about 8 bare and 0.1 through the can. Measure it.
 - **Pacemakers and implants** can be disturbed below those limits. Anyone with one stays out of the room.
 - **Hearing:** 20 kHz is at the edge of hearing. Coils can whine loudly without seeming to, so wear ear protection.
 - **Stage 2** needs a trained lab.
 
-## Fix these before the first run
+## Rules fixed before the first run
 
-Write down the pass marks, number of runs and which runs may be discarded, then commit that file to this repository. The date stamp shows that the rules came first.
+The stage 1 rules are in [stage-1-test-plan.md](stage-1-test-plan.md). They are committed before any testing, so the date stamp shows they came first.
 
 The numbers come from `model/bench_test.py`, with output in [RESULTS_bench-test.md](../RESULTS_bench-test.md).

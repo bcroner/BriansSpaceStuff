@@ -17,9 +17,9 @@ box(20, 44.4, 18, 25, STEEL); box(21, 45.4, 16, 23, "#f6f8fa")
 box(22, 46, 6.5, 4.5, FUEL); box(29.5, 46, 6.5, 4.5, RED)
 for i in range(12):
     yy = 52+i*1.35
-    box(23, yy, 2, .85, VIO); box(33, yy, 2, .85, VIO)
+    box(23, yy, 5, .5, VIO); box(30, yy, 5, .5, VIO)
 ax.annotate("", (29, 67.5), (29, 52), arrowprops=dict(arrowstyle="->", color=VIO, lw=2.5))
-tag(35, 62, 47, 64, "12 coils, fired in turn"); tag(29.4, 57, 47, 57, "magnetic wave: up,\ndown or standing still"); tag(36, 48, 47, 48, "coil drivers")
+tag(35, 62, 47, 64, "12 flat spiral plates,\nfired in turn"); tag(29.4, 57, 47, 57, "magnetic wave: up,\ndown or standing still"); tag(36, 48, 47, 48, "coil drivers")
 tag(37, 39, 47, 40, "wooden stand"); tag(22, 48, 11, 48, "battery", "right"); tag(15, 66, 11, 66, "draft\nshield", "right"); tag(20, 57, 11, 57, "sealed\naluminium can", "right")
 title(25, "Stage 2: ten kilowatts in vacuum", "Looks for 0.8 micronewtons or more, seen from the side")
 box(8, -7, 44, 26, "#f6f8fa")

@@ -8,12 +8,12 @@
 
 Dark matter here has the meaning used in the BDECAD model: any body smaller than a hydrogen atom. Astronomers use the words for something else.
 
-The engine makes a strong, low-frequency magnetic wave that slides along a row of coils. The wave throws those bodies one way and the craft is pushed the other. It carries no propellant. It uses no microwaves, so nobody on board is near a microwave source.
+The engine makes a strong, low-frequency magnetic wave that slides along a row of coils. The wave throws those bodies one way and the craft is pushed the other. It carries no propellant. In the model, dark matter passes straight through metal, so it streams through the coil plates and the hull. It uses no microwaves, so nobody on board is near a microwave source.
 
 | | |
 |---|---|
 | Input | Electricity only |
-| Coils | 12 in a row, making a wave 1.6 m long, each split into four segments |
+| Coils | 12 flat spiral plates in a row, face-on to the direction of push, making a wave 1.6 m long, each split into four segments |
 | Frequency | 0.2 to 20 kHz, rising with speed |
 | Steering | Uneven currents in the four segments tilt the wave. No moving nozzle |
 | Reverse | The wave runs the other way, so the craft brakes without turning round |

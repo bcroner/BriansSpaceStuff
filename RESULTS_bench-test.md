@@ -13,14 +13,28 @@
 
 ## Test engine
 
-- 12 coils, 33 mm apart, 120 mm across; wave 200 mm long moving at 4 km/s
+- 12 flat spiral plates, 33 mm apart, 120 mm across with a 40 mm hole; wave 200 mm long moving at 4 km/s
 - best possible push 0.25 N per kW
-- each coil: 20 turns, 25 A, 0.34 kg copper, 18 W lost, 207 V across it
-- all coils: 4.1 kg copper, 215 W lost, peak field in one coil 7 mT
-- of 1 kW from the battery, 685 W is left for pushing after 10 % inverter loss and coil heat, so the most it can push is 171 mN
+- each plate: 20 turns, 25 A, 0.15 kg copper, 26 W lost, 104 V across it
+- all plates: 316 W lost, peak field in one 12 mT
+- 20 kHz fades by 63 % in 0.49 mm of copper, so an uncut copper disc would block the wave
+- of 1 kW from the battery, 584 W is left for pushing after 10 % inverter loss and coil heat, so the most it can push is 146 mN
 - a real push of 0.1 N must draw 400 W more than the standing-wave runs do
 - 20 kHz fades by 63 % in 0.60 mm of aluminium; a 3 mm can cuts it about 147 times
-- worst-case field 0.4 m away, one coil, bare: 18 microtesla; through the can 0.1
+- worst-case field 0.4 m away, one coil, bare: 8 microtesla; through the can 0.1
+
+## How much dark matter the push needs
+
+Thrown from rest to wave speed, thrust = density x area x wave speed squared at most.
+
+| case | thrust N | plate area m2 | wave speed km/s | least density kg per m3 |
+|---|---|---|---|---|
+| stage 1 pass mark | 0.0049 | 0.0113 | 4.00 | 2.7e-08 |
+| stage 1 at BSS-V level | 0.1 | 0.0113 | 4.00 | 5.5e-07 |
+| aircraft cruise, 2 m plates | 21800 | 3.1416 | 0.33 | 6.4e-02 |
+| ship starting out, 5 m plates | 15000 | 19.6350 | 0.33 | 6.9e-03 |
+| ship at top speed, 5 m plates | 158 | 19.6350 | 31.57 | 8.1e-09 |
+| astronomers' estimate near Earth | | | | 7.1e-22 |
 
 ## Stage 1: 1 kW on a scale
 
@@ -33,7 +47,7 @@
 
 - pass mark 0.5 g = 0.0049 N per kW
 - a 10 s run warms a 15 kg engine by 1.2 K
-- push of the bare wave on metal nearby, 0.1 m2 at 0.4 m: up to 0.02 mN; through the can 0.000001 mN
+- push of the bare wave on metal nearby, 0.1 m2 at 0.4 m: up to 0.00 mN; through the can 0.000000 mN
 
 ## Stage 2: 10 kW in vacuum
 
@@ -46,11 +60,11 @@ False thrusts, in micronewtons:
 
 | source | uncontrolled | controlled | how |
 |---|---|---|---|
-| Wave pushing on the chamber's metal | 651.44 | 0.030 | aluminium can |
+| Wave pushing on the chamber's metal | 128.68 | 0.006 | aluminium can |
 | Earth's magnetic field on battery wiring | 26.32 | 0.005 | twisted pairs, magnetic shield |
 | Leftover gas pushed by warm walls | 25.42 | 0.127 | pump to 0.0001 Pa |
 | Parts shifting as they warm | 0.78 | 0.039 | careful levelling |
 | Uneven heat glow | 0.03 | 0.017 | even black coating |
 
-- sum if all push the same way 0.22; design noise 1 micronewton a run, 80 runs, gives 0.11
-- smallest push it can claim: 0.8 micronewtons = 7.8e-08 N per kW
+- sum if all push the same way 0.20; design noise 1 micronewton a run, 80 runs, gives 0.11
+- smallest push it can claim: 0.8 micronewtons = 7.5e-08 N per kW

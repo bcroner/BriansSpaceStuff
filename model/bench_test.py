@@ -28,21 +28,23 @@ def main():
         P(f"| {n} | {v/1e3:.2f} | {w/1e3:.2f} | {1e3/w:.3f} | {w/1.6/1e3:.1f} kHz |")
 
     P("\n## Test engine\n")
-    lw, n, r = .20, 12, .06
+    lw, n, ro, ri = .20, 12, .060, .020
     vw = lw*F0
-    ni, j, rho = 500.0, 5e6, 1.9e-8
-    area = ni/j
-    vol = area*2*math.pi*r
-    loss = j*j*rho*vol
-    turns = 20
-    a = math.sqrt(area/math.pi/.6)
-    ind = MU0*turns**2*r*(math.log(8*r/a)-2)
-    x = 2*math.pi*F0*ind
-    i = ni/turns
-    P(f"- {n} coils, {lw/6*1e3:.0f} mm apart, 120 mm across; wave {lw*1e3:.0f} mm long moving at {vw/1e3:.0f} km/s")
+    turns, i, rho = 20, 25.0, 1.9e-8
+    strip = 1.7e-3*0.5e-3*4                    # 1.7 mm wide, four 0.5 mm layers in parallel
+    length = turns*2*math.pi*(ro+ri)/2
+    crowd = 1.5                                # extra loss from current crowding, assumed
+    loss = i*i*rho*length/strip*crowd
+    rin, win = (ro+ri)/2/.0254, (ro-ri)/.0254
+    ind = rin**2*turns**2/(8*rin+11*win)*1e-6  # Wheeler flat spiral
+    ni = turns*i
+    r = (ro+ri)/2
+    bpk = MU0*ni*math.sqrt(2)/2*math.log(ro/ri)/(ro-ri)
+    P(f"- {n} flat spiral plates, {lw/6*1e3:.0f} mm apart, 120 mm across with a 40 mm hole; wave {lw*1e3:.0f} mm long moving at {vw/1e3:.0f} km/s")
     P(f"- best possible push {1e3/vw:.2f} N per kW")
-    P(f"- each coil: {turns} turns, {i:.0f} A, {vol*8960:.2f} kg copper, {loss:.0f} W lost, {i*x:.0f} V across it")
-    P(f"- all coils: {n*vol*8960:.1f} kg copper, {n*loss:.0f} W lost, peak field in one coil {MU0*ni*math.sqrt(2)/2/r*1e3:.0f} mT")
+    P(f"- each plate: {turns} turns, {i:.0f} A, {strip*length*8960:.2f} kg copper, {loss:.0f} W lost, {i*2*math.pi*F0*ind:.0f} V across it")
+    P(f"- all plates: {n*loss:.0f} W lost, peak field in one {bpk*1e3:.0f} mT")
+    P(f"- 20 kHz fades by 63 % in {skin(F0, 5.3e7)*1e3:.2f} mm of copper, so an uncut copper disc would block the wave")
     left = 1000*.9-n*loss
     P(f"- of 1 kW from the battery, {left:.0f} W is left for pushing after 10 % inverter loss and coil heat, so the most it can push is {left/vw*1e3:.0f} mN")
     P(f"- a real push of 0.1 N must draw {.1*vw:.0f} W more than the standing-wave runs do")
@@ -53,6 +55,15 @@ def main():
     def field(mm, dist): return MU0*mm/(2*math.pi*dist**3)
     P(f"- worst-case field 0.4 m away, one coil, bare: {field(m, .4)*1e6:.0f} microtesla; through the can {field(m, .4)/att*1e6:.1f}\n")
 
+    P("## How much dark matter the push needs\n")
+    P("Thrown from rest to wave speed, thrust = density x area x wave speed squared at most.\n")
+    P("| case | thrust N | plate area m2 | wave speed km/s | least density kg per m3 |\n|---|---|---|---|---|")
+    ar = math.pi*ro**2
+    for nme, f, a_, w in (("stage 1 pass mark", .0049, ar, 4000), ("stage 1 at BSS-V level", .1, ar, 4000),
+                          ("aircraft cruise, 2 m plates", 21800, math.pi, 329),
+                          ("ship starting out, 5 m plates", 15000, 6.25*math.pi, 333), ("ship at top speed, 5 m plates", 158, 6.25*math.pi, 31570)):
+        P(f"| {nme} | {f:g} | {a_:.4f} | {w/1e3:.2f} | {f/a_/w**2:.1e} |")
+    P("| astronomers' estimate near Earth | | | | 7.1e-22 |\n")
     P("## Stage 1: 1 kW on a scale\n")
     pw = 1000.0
     P("| push, N per kW | force, mN | scale reads, g |\n|---|---|---|")
