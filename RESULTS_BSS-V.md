@@ -31,7 +31,13 @@ Average Mars trip if the assumed grip is wrong:
 | 10 | 177 |
 
 - light alone gives 3.3 micronewtons per kW, so 3 N per kW is 899377 times stronger
-- backup plasma thrusters at 1,900 s: 322 N, using 1.5 t of gas a day
+
+## Gas-free pushes that are already understood
+
+- magnetic bubble of 100 km2 throwing the solar stream with all 5 MW: at most 1.7 N, or 1.3 m/s a day for 110 t
+- magnetic bubble of 1000 km2 throwing the solar stream with all 5 MW: at most 4.6 N, or 3.6 m/s a day for 110 t
+- same 100 km2 bubble with no power, on a 500 kg probe: at most 0.13 N, 23 m/s a day, always away from the Sun
+- 5 MW of light: 17 millinewtons
 
 ## Aircraft BSS-VA
 

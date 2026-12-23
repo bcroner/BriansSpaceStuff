@@ -78,9 +78,28 @@ At 70 % efficiency it burns about 14 % **more** fuel than the same aircraft with
 
 Reaching orbit takes about 47 MJ of electricity per kilogram of craft. Jet fuel with the oxygen to burn it gives about 4.4 MJ per kilogram, so fuel cannot carry the aircraft to orbit. The reactor could, but it would have to run inside the atmosphere. The two craft share the same engine design instead.
 
-## Backup
+## No gas thrusters
 
-The BSS-V engine mount also accepts plasma thrusters. If the new engine falls short, they give 322 N at 5 MW and use 1.5 t of gas a day, so payload would have to give way to gas.
+BSS-V throws no gas. That is a design rule, so there is no plasma or ion thruster on board and no backup main engine. If the vectoring engine does not work, BSS-V does not fly.
+
+Its coils can do one thing that is already understood. Spread into a large magnetic loop, they catch the stream of charged particles from the Sun, which are smaller than hydrogen atoms and so count as dark matter in the BDECAD model.
+
+| Gas-free push | Best case |
+|---|---|
+| 100 km2 magnetic bubble, all 5 MW, 110 t ship | 1.7 N, about 1 m/s a day |
+| 1,000 km2 bubble, all 5 MW, 110 t ship | 4.6 N, about 4 m/s a day |
+| 100 km2 bubble, no power, 500 kg probe | 0.13 N, about 23 m/s a day, away from the Sun |
+
+That is too weak for the crewed ship but promising for a small probe. No one has flown a bubble this large.
+
+## The evidence so far
+
+This engine is not supported by present evidence.
+
+- Known missing matter near Earth is about 40 trillion times too thin for even the smallest push stage 1 can claim. The engine needs some other, far denser matter.
+- Planet tracking leaves no room for matter that dense unless it has no ordinary gravity.
+
+The [bench test](engine-bench-test.md) has the figures. Travel times on this page are what the ship would do **if** the engine worked.
 
 ## Checking the assumption
 
@@ -88,7 +107,7 @@ Run the [two-stage bench test](engine-bench-test.md) before building either vehi
 
 | Measured push at 1 kW | What it means |
 |---|---|
-| 0.0000033 N or less | No more than light could give. Use the plasma thrusters |
+| 0.0000033 N or less | No more than light could give. BSS-V does not fly |
 | 0.01 N | A major discovery. Good for probes |
 | 0.1 N | BSS-V works nearly as designed |
 | 3 N | BSS-VA works too |

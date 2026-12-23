@@ -63,8 +63,17 @@ def main():
         t, _ = cruise_leg(225e9, POWER, m, g*1e-3)
         P(f"| {g:g} | {t/DAY:.0f} |")
     P(f"\n- light alone gives {1e3/C*1e6:.1f} micronewtons per kW, so 3 N per kW is {GRIP*C:.0f} times stronger")
-    P(f"- backup plasma thrusters at 1,900 s: {2*.6*POWER/(1900*G0):.0f} N, using {2*.6*POWER/(1900*G0)**2*DAY/1e3:.1f} t of gas a day\n")
-
+    P("")
+    P("## Gas-free pushes that are already understood\n")
+    rho, vw = 5e6*1.6726e-27, 4e5              # solar wind near Earth
+    for area in (100e6, 1000e6):
+        md = rho*vw*area
+        act = md*(math.sqrt(vw*vw+2*POWER/md)-vw)
+        P(f"- magnetic bubble of {area/1e6:.0f} km2 throwing the solar stream with all {POWER/1e6:.0f} MW: at most {act:.1f} N, "
+          f"or {act/m*DAY:.1f} m/s a day for {m/1e3:.0f} t")
+    f = rho*vw**2*100e6
+    P(f"- same 100 km2 bubble with no power, on a 500 kg probe: at most {f:.2f} N, {f/500*DAY:.0f} m/s a day, always away from the Sun")
+    P(f"- {POWER/1e6:.0f} MW of light: {POWER/C*1e3:.0f} millinewtons\n")
     P("## Aircraft BSS-VA\n")
     a = AIR
     drag = a["mass"]*G0/a["lift_drag"]
