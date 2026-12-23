@@ -29,6 +29,7 @@ Starship has flown and these have not. An advantage here is a calculation, not a
     python3 model/bss_v.py       # writes the contents of RESULTS_BSS-V.md
     python3 model/bench_test.py  # writes the contents of RESULTS_bench-test.md
     python3 model/open_test.py   # writes the contents of RESULTS_open-test.md, needs numpy and scipy
+    python3 tests/test_step_a.py # checks the bench-test controller code, needs no hardware
     python3 drawings/lineup.py   # redraws the lineup, needs matplotlib
 
 ## Before anyone builds from this

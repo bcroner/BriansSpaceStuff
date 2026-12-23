@@ -32,10 +32,10 @@ For the aluminium tube step of the [open bench test](open-bench-test.md). Prices
 |---|---|---|
 | [Pololu G2 24v21 motor driver](https://core-electronics.com.au/pololu-g2-high-power-motor-driver-24v21.html), item 2995, used as a coil driver | 4 (1 spare) | $240 |
 | Two-channel oscilloscope and current probe, for tuning. Borrow if possible | 1 | $150 |
-| Emergency stop, 25 A fuse, 14 AWG wire, connectors | 1 set | $60 |
+| Emergency stop with pull cord, 25 A fuse, 14 AWG wire, connectors | 1 set | $60 |
 | Clear acrylic or plywood for coil formers, frame and stand, nylon bolts | 1 set | $60 |
 | Charger for the battery | 1 | $40 |
-| Infrared receiver and remote, temperature sensors, battery current sensor | 1 set | $25 |
+| Arm switch, light, 10k thermistor, 30 A current sensor with 3.3 V output, resistors | 1 set | $25 |
 | Small film capacitors, 0.01 to 0.1 uF, for tuning | 1 set | $15 |
 | Large 50 V capacitors across the drivers | 3 | $15 |
 | Plastic tube of the same size, as the blank | 1 | $10 |
@@ -73,6 +73,8 @@ Put the capacitors right beside each plate, so high voltage never builds up alon
 | Standing | 18 A | off | 18 A, reversed |
 
 Start with a bench supply limited to 1 A. Tune each chain with the tube in place, then raise the current in steps.
+
+The controller code and pin connections are in [firmware](../firmware/README.md).
 
 ## Prediction for this version
 
