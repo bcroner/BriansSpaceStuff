@@ -9,6 +9,7 @@ Free, open-source concept designs for rockets, a nuclear deep-space ship and sat
 | [BSS-H](designs/launcher.md) | Reusable hydrogen/oxygen launcher | 129 t to low orbit from a 5,009 t rocket, against a 100 t goal from about 5,300 t for Starship V3. On paper only. |
 | [BSS-N](designs/deep-space-ship.md) | Reactor-powered crew ship | At 6 km/s, 37 % of departure mass is payload, against 15 % for a methane ship |
 | [BSS-G](designs/satellites.md) | Geostationary satellite | One covers a third of Earth. Starlink has no such satellite, but its delay is far shorter |
+| [BSS-V and BSS-VA](designs/dark-matter-vectoring-engine.md) | Dark Matter Vectoring Engine spacecraft and aircraft | **Assumes the engine works, which is untested.** Mars at average distance in 177 days with no propellant |
 | [BSS-L, BSS-P, BSS-M](designs/satellites.md) | Low, polar and medium orbit satellites | Open, refuelable designs. No throughput lead over Starlink is claimed |
 
 Starship has flown and these have not. An advantage here is a calculation, not a result.
@@ -18,13 +19,14 @@ Starship has flown and these have not. An advantage here is a calculation, not a
 | Idea | Status in this repository |
 |---|---|
 | Hydrogen and oxygen rockets | Used as asked, on both stages |
-| Dark matter vectoring engine | Kept as a test bay. Nobody has detected dark matter in a laboratory, and even perfect capture gives only 38 micronewtons per square km. Hot hydrogen through swivelling nozzles does the pushing |
+| Dark matter vectoring engine | BSS-V and BSS-VA are designed around it, assuming it works. No test has shown that yet, so BSS-N uses proven physics and carries a test bay |
 | Uranium-238 fission reactor | U-238 cannot sustain a chain reaction alone. The fuel is about 80 % U-238 with just under 20 % U-235 to keep it going |
 | Magnetic fields against debris | Debris is not charged, so a 10 T field takes under 0.1 % of a fragment's energy. Layered shields stop debris. The magnet is used against radiation |
 
 ## Check the numbers
 
     python3 model/sizing.py      # writes the contents of RESULTS.md, needs no packages
+    python3 model/bss_v.py       # writes the contents of RESULTS_BSS-V.md
     python3 drawings/lineup.py   # redraws the lineup, needs matplotlib
 
 ## Before anyone builds from this

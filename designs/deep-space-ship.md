@@ -40,6 +40,8 @@ Safety rules for the concept:
 
 ## Dark matter test bay
 
+This section uses the astronomers' meaning of dark matter. The BDECAD meaning, any body smaller than a hydrogen atom, is used in [BSS-V](dark-matter-vectoring-engine.md).
+
 Astronomers infer dark matter from gravity, but nobody has detected a particle of it or found a way to push on it.
 
 The model gives the ceiling, using the usual local density estimate of 0.4 GeV/cm3 and 230 km/s. Catching every particle over one square kilometre would give 38 micronewtons, less than the weight of a grain of rice. Real capture is far lower, since dark matter passes through ordinary matter.
