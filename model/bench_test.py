@@ -1,67 +1,96 @@
 #!/usr/bin/env python3
-"""Sizing for the two-stage engine test. Run: python3 model/bench_test.py (standard library only)."""
+"""Sizing for the 20 kHz engine and its two-stage test. Run: python3 model/bench_test.py
+Standard library only.
+
+At 20 kHz a free wave is 15 km long, far bigger than any craft. The engine therefore makes a
+travelling magnetic wave from a row of coils fired in turn, as a linear motor does. The coil
+spacing sets the wave's length, and length times frequency sets its speed. Whatever the wave
+pushes on, power = force x wave speed at best, so force per watt can never exceed 1 / speed.
+"""
 import math
-C, G0, KB = 299792458.0, 9.80665, 1.380649e-23
+C, G0, MU0 = 299792458.0, 9.80665, 4e-7*math.pi
 SB = 5.670374e-8
+F0 = 20e3
+
+
+def skin(f, sigma=3.5e7):
+    return 1/math.sqrt(math.pi*f*MU0*sigma)
 
 
 def main():
     P = print
     P("# Results from model/bench_test.py\n")
-    f, d = 2.45e9, 0.090
-    lam = C/f
-    te11, tm01 = 1.8412*C/math.pi/d, 2.4048*C/math.pi/d
-    lg = lam/math.sqrt(1-(te11/f)**2)
-    P("## Test engine\n")
-    P(f"- 2.45 GHz, free wavelength {lam*1e3:.1f} mm")
-    P(f"- 90 mm bore: lowest wave starts at {te11/1e9:.2f} GHz, the next at {tm01/1e9:.2f} GHz, so only one wave shape travels")
-    P(f"- wavelength in the tube {lg*1e3:.0f} mm, ring spacing (one quarter) {lg/4*1e3:.1f} mm\n")
+    P("## Wave speed sets the best possible push\n")
+    P(f"- free wavelength at 20 kHz: {C/F0/1e3:.0f} km\n")
+    P("| job | craft speed km/s | wave speed km/s at 70 % | best push N per kW | frequency with a 1.6 m wave |\n|---|---|---|---|---|")
+    for n, v in (("aircraft cruise", 230), ("ship starting out", 233), ("ship at 5 km/s", 5000), ("ship at Mars-trip top speed", 22100)):
+        w = v/.7
+        P(f"| {n} | {v/1e3:.2f} | {w/1e3:.2f} | {1e3/w:.3f} | {w/1.6/1e3:.1f} kHz |")
 
-    P("## Stage 1: 10 W on a lab scale\n")
-    pw = 10.0
+    P("\n## Test engine\n")
+    lw, n, r = .20, 12, .06
+    vw = lw*F0
+    ni, j, rho = 500.0, 5e6, 1.9e-8
+    area = ni/j
+    vol = area*2*math.pi*r
+    loss = j*j*rho*vol
+    turns = 20
+    a = math.sqrt(area/math.pi/.6)
+    ind = MU0*turns**2*r*(math.log(8*r/a)-2)
+    x = 2*math.pi*F0*ind
+    i = ni/turns
+    P(f"- {n} coils, {lw/6*1e3:.0f} mm apart, 120 mm across; wave {lw*1e3:.0f} mm long moving at {vw/1e3:.0f} km/s")
+    P(f"- best possible push {1e3/vw:.2f} N per kW")
+    P(f"- each coil: {turns} turns, {i:.0f} A, {vol*8960:.2f} kg copper, {loss:.0f} W lost, {i*x:.0f} V across it")
+    P(f"- all coils: {n*vol*8960:.1f} kg copper, {n*loss:.0f} W lost, peak field in one coil {MU0*ni*math.sqrt(2)/2/r*1e3:.0f} mT")
+    left = 1000*.9-n*loss
+    P(f"- of 1 kW from the battery, {left:.0f} W is left for pushing after 10 % inverter loss and coil heat, so the most it can push is {left/vw*1e3:.0f} mN")
+    P(f"- a real push of 0.1 N must draw {.1*vw:.0f} W more than the standing-wave runs do")
+    d = skin(F0)
+    att = math.exp(3e-3/d)
+    P(f"- 20 kHz fades by 63 % in {d*1e3:.2f} mm of aluminium; a 3 mm can cuts it about {att:.0f} times")
+    m = ni*math.pi*r*r
+    def field(mm, dist): return MU0*mm/(2*math.pi*dist**3)
+    P(f"- worst-case field 0.4 m away, one coil, bare: {field(m, .4)*1e6:.0f} microtesla; through the can {field(m, .4)/att*1e6:.1f}\n")
+
+    P("## Stage 1: 1 kW on a scale\n")
+    pw = 1000.0
     P("| push, N per kW | force, mN | scale reads, g |\n|---|---|---|")
-    for g in (3, 1, .1, .05, .01):
-        n = g*pw/1e3
-        P(f"| {g:g} | {n*1e3:.2f} | {n/G0*1e3:.3f} |")
-    thr = 0.05/1e3*G0
-    P(f"\n- pass mark 0.05 g = {thr*1e3:.2f} mN = {thr/pw*1e3:.3f} N per kW")
-    dc = pw/.30
-    P(f"- battery power at 30 % amplifier efficiency: {dc:.0f} W; a 20 s run warms a 2 kg engine by {dc*20/2/850:.2f} K\n")
+    for g in (.1, .05, .01, .005):
+        P(f"| {g:g} | {g*pw:.0f} | {g*pw/1e3/G0*1e3:.1f} |")
+    P(f"\n- pass mark 0.5 g = {0.5e-3*G0/pw*1e3:.4f} N per kW")
+    P(f"- a 10 s run warms a 15 kg engine by {pw/.9*10/15/600:.1f} K")
+    b = field(m*math.sqrt(2), .4)
+    P(f"- push of the bare wave on metal nearby, 0.1 m2 at 0.4 m: up to {b*b/2/MU0*.1*1e3:.2f} mN; through the can {(b/att)**2/2/MU0*.1*1e3:.6f} mN\n")
 
-    P("## Stage 2: 1 kW in vacuum\n")
-    L, m, wd, wl = .5, 30.0, 1.6e-3, 1.0
-    k = math.pi*79e9*wd**4/32/wl
-    I = 2*m*L*L
-    st = 2*m*G0/(math.pi*wd**2/4)
-    P(f"- arm {L} m each side, {m:.0f} kg each end, steel wire {wd*1e3:.1f} mm x {wl:.0f} m")
-    P(f"- wire stiffness {k:.3f} N·m/rad, swing period {2*math.pi*math.sqrt(I/k):.0f} s, wire stress {st/1e6:.0f} MPa")
-    P(f"- 1 micronewton turns the arm {1e-6*L/k*1e6:.1f} microradians, moving its end {1e-6*L/k*L*1e6:.1f} micrometres")
-    w0 = math.sqrt(k/I)
-    P(f"- thermal noise over a 60 s run: {math.sqrt(4*KB*295*I*w0/10/60)/L*1e6:.6f} micronewtons")
-    dc = 1000/.55
-    P(f"- battery power {dc:.0f} W, {dc*60/3600:.0f} Wh per 60 s run, {dc/48:.0f} A at 48 V, warms 30 kg by {dc*60/30/800:.1f} K")
-    amp = dc/48
-    P(f"- light alone, waves let out of an open end: {1000/C*1e6:.2f} micronewtons\n")
-    P("False thrusts, in micronewtons:\n\n| source | uncontrolled | controlled | how |\n|---|---|---|---|")
-    B = 5e-5
+    P("## Stage 2: 10 kW in vacuum\n")
+    pw, L, mass, wd = 1e4, .5, 40.0, 1.8e-3
+    k = math.pi*79e9*wd**4/32
+    I = 2*mass*L*L
+    P(f"- {mass:.0f} kg each end, wire {wd*1e3:.1f} mm x 1 m: stress {2*mass*G0/(math.pi*wd**2/4)/1e6:.0f} MPa, period {2*math.pi*math.sqrt(I/k):.0f} s")
+    P(f"- 1 micronewton moves the beam end {1e-6*L/k*L*1e6:.1f} micrometres if held; 10 s of it gives a peak swing of {1e-6*L*10/math.sqrt(I*k)*L*1e6:.1f} micrometres")
+    dc = pw/.95
+    P(f"- battery {dc/1e3:.1f} kW, {dc/400:.0f} A at 400 V; a 10 s run warms it by {dc*10/mass/700:.1f} K")
+    P(f"- light of this power could push {pw/C*1e6:.0f} micronewtons\n")
+    amp = dc/400
+    mm = m*math.sqrt(10)*math.sqrt(2)
+    bw = field(mm, .5)
     rows = [
-        ("Earth's magnetic field on the wiring", amp*.01*B/L, amp*1e-4*B/L/50, "twisted pairs, magnetic shield"),
-        ("Leftover gas pushed by warm walls", 1e-2*.1*10/4/295, 1e-4*.1*5/4/295, "pump to 0.0001 Pa"),
-        ("Gas leaking from the can", 1e-9*470, 1e-7*.028/8.314/295*470, "leak check with helium"),
-        ("Uneven heat glow", 4*.9*SB*295**3*10*.1*2/3/C, 4*.9*SB*295**3*5*.1*2/3/C, "even black coating"),
-        ("Parts shifting as they warm", m*G0*1e-4*1e-5/L, m*G0*1e-5*5e-6/L, "level to 10 microradians, low-expansion mounts"),
+        ("Wave pushing on the chamber's metal", bw**2/2/MU0*1, (bw/att)**2/2/MU0*1, "aluminium can"),
+        ("Earth's magnetic field on battery wiring", amp*.01*5e-5/L, amp*1e-4*5e-5/L/50, "twisted pairs, magnetic shield"),
+        ("Leftover gas pushed by warm walls", 1e-2*.3*10/4/295, 1e-4*.3*5/4/295, "pump to 0.0001 Pa"),
+        ("Parts shifting as they warm", mass*G0*1e-4*1e-5/L, mass*G0*1e-5*5e-6/L, "careful levelling"),
+        ("Uneven heat glow", 4*.9*SB*295**3*10*.3*2/3/C, 4*.9*SB*295**3*5*.3*2/3/C, "even black coating"),
     ]
+    P("False thrusts, in micronewtons:\n\n| source | uncontrolled | controlled | how |\n|---|---|---|---|")
     s = 0
-    for n, a, b, h in rows:
-        P(f"| {n} | {a*1e6:.3f} | {b*1e6:.3f} | {h} |")
-        s += b*1e6
-    P(f"| Sum if all push the same way | | {s:.2f} | |\n")
-    noise, n = .3, 40
-    e = noise/math.sqrt(2*n)
-    P(f"- design noise {noise} micronewtons per run; {n} forward and {n} reversed runs give {e:.3f}")
+    for nme, u, c, h in rows:
+        P(f"| {nme} | {u*1e6:.2f} | {c*1e6:.3f} | {h} |")
+        s += c*1e6
+    e = 1.0/math.sqrt(80)
     lim = s+5*e
-    P(f"- smallest push the test can claim: {lim:.2f} micronewtons at 1 kW = {lim*1e-6:.1e} N per kW")
-    P(f"- that is {1000/C*1e6/lim:.0f} times smaller than light alone")
+    P(f"\n- sum if all push the same way {s:.2f}; design noise 1 micronewton a run, 80 runs, gives {e:.2f}")
+    P(f"- smallest push it can claim: {lim:.1f} micronewtons = {lim*1e-6/10:.1e} N per kW")
 
 
 if __name__ == "__main__":

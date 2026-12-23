@@ -8,18 +8,31 @@
 
 Dark matter here has the meaning used in the BDECAD model: any body smaller than a hydrogen atom. Astronomers use the words for something else.
 
-The engine sends electromagnetic waves through those bodies, throws them one way and is pushed the other. It carries no propellant.
+The engine makes a strong, low-frequency magnetic wave that slides along a row of coils. The wave throws those bodies one way and the craft is pushed the other. It carries no propellant. It uses no microwaves, so nobody on board is near a microwave source.
 
 | | |
 |---|---|
 | Input | Electricity only |
-| Emitters | 12 in three rings of four, each separately controlled |
-| Steering | Changing the timing between emitters tilts the wave. No moving nozzle |
+| Coils | 12 in a row, making a wave 1.6 m long, each split into four segments |
+| Frequency | 0.2 to 20 kHz, rising with speed |
+| Steering | Uneven currents in the four segments tilt the wave. No moving nozzle |
 | Reverse | The wave runs the other way, so the craft brakes without turning round |
 | Assumed push at low speed | 3 N per kW |
 | Assumed efficiency | 70 % of electrical power becomes motion |
 
-Even a working engine cannot give out more energy than it takes in. Thrust therefore falls as speed rises.
+Even a working engine cannot give out more energy than it takes in. Thrust therefore falls as speed rises. The wave must also move faster than the craft, so the frequency climbs with speed:
+
+| | Craft speed | Frequency | Best push |
+|---|---|---|---|
+| Aircraft cruise | 0.23 km/s | 0.2 kHz | 3.0 N per kW |
+| Ship at 5 km/s | 5 km/s | 4.5 kHz | 0.14 N per kW |
+| Ship at Mars-trip top speed | 22 km/s | 20 kHz | 0.03 N per kW |
+
+So 20 kHz suits the ship at high speed. The aircraft needs about 0.2 kHz.
+
+## Protecting the people on board
+
+Low frequency is safer than microwaves for heating the body, but strong fields at 0.2 to 20 kHz can trigger nerves, heat metal and disturb pacemakers. On BSS-V the crew sits at the far end of the ship. On BSS-VA the cabin needs a shield, and thin aluminium does little at 0.2 kHz, so it must be magnetic steel. Its weight is not yet counted. The public limit from 3 kHz up is 27 microtesla.
 
 ## BSS-V: spacecraft
 
@@ -71,7 +84,7 @@ The BSS-V engine mount also accepts plasma thrusters. If the new engine falls sh
 
 ## Checking the assumption
 
-Run the [two-stage bench test](engine-bench-test.md) before building either vehicle. The first stage needs only 10 W and a lab scale, and it can detect the push both vehicles rely on.
+Run the [two-stage bench test](engine-bench-test.md) before building either vehicle. The first stage needs only 1 kW and a scale, and it can detect a twentieth of the push BSS-V needs. The aircraft needs a second set of runs near 0.2 kHz.
 
 | Measured push at 1 kW | What it means |
 |---|---|
@@ -80,6 +93,6 @@ Run the [two-stage bench test](engine-bench-test.md) before building either vehi
 | 0.1 N | BSS-V works nearly as designed |
 | 3 N | BSS-VA works too |
 
-A similar sealed microwave engine, the EmDrive, gave no thrust above the first line when [tested in Dresden](https://d-nb.info/1244138614/34). This engine has to do what that one could not.
+A different sealed engine, the microwave EmDrive, gave no thrust above the first line when [tested in Dresden](https://d-nb.info/1244138614/34). This engine works differently, but it has to show what that one could not: a push with nothing known to push on.
 
 The numbers come from `model/bss_v.py`, with output in [RESULTS_BSS-V.md](../RESULTS_BSS-V.md).

@@ -2,79 +2,94 @@
 
 ![Both test stages](../drawings/bench-test.png)
 
-The test has two stages. Stage 1 is cheap and answers the question for BSS-V and BSS-VA as they are now sized. Stage 2 is only worth its cost if stage 1 shows something, or to search for a much weaker push.
+The engine uses strong, low-frequency magnetic waves, starting at 20 kHz. It uses no microwaves.
 
 | | Stage 1 | Stage 2 |
 |---|---|---|
-| Radio power | 10 W | 1,000 W |
+| Battery power | 1 kW for 10 seconds | 10 kW for 10 seconds |
 | Where | A bench, in air | A vacuum chamber |
-| Instrument | Lab scale reading to 0.01 g | Hanging-wire thrust balance |
-| Smallest push it can claim | 0.05 N per kW | 0.00000025 N per kW |
-| Cost (rough guess, no quotes taken) | $1,500 to $3,000 | $60,000 to $150,000, or a university partner |
+| Instrument | Scale reading to 0.1 g | Hanging-wire thrust balance |
+| Smallest push it can claim | 0.005 N per kW | 0.00000008 N per kW |
+| Cost (rough guess, no quotes taken) | $3,000 to $8,000 | $80,000 to $200,000, or a university partner |
+
+BSS-V needs about 0.1 N per kW, so stage 1 can settle that design with a wide margin.
+
+## How a 20 kHz engine works
+
+A free 20 kHz wave is 15 km long, far too big to launch from a small antenna. So the engine makes its own moving wave. Twelve coils in a row fire one after another, and the magnetic field slides along them. Linear motors that drive trains use the same trick.
+
+- The coils are 33 mm apart, which makes a wave 200 mm long.
+- At 20 kHz it slides along at 4 km/s.
+- Reversing the firing order sends it the other way.
+- Each coil is split into four segments. Uneven currents tilt the wave, which is the "vectoring" part.
+
+**The wave's speed limits the push.** The best any moving wave can do is one newton for each watt divided by its speed in metres per second. At 4 km/s that is 0.25 N per kW. A slower wave pushes harder, but it cannot push a craft that is already moving faster than the wave.
 
 ## The test engine
 
-- An aluminium tube, 90 mm inside and about 350 mm long, sealed at both ends.
-- 12 small antennas in three rings of four. The rings are 50.6 mm apart, a quarter of the wavelength inside the tube.
-- All 12 run at 2.45 GHz from one source. Each has its own timing control.
-- Firing each ring a quarter-cycle after the last sends the wave one way. Reversing the order sends it back.
-- Radio-absorbing blocks at both ends stop the wave from bouncing.
-- A switch sends the same power into a plain resistor inside the same can. This is the **dummy load**: same heat, same current, no wave.
-- The battery rides inside the can, so no cable touches it. Commands go by infrared light through a small shielded window.
-
-Four antennas per ring also let the wave be tilted, which is the "vectoring" part.
-
-## Stage 1: ten watts on a scale
-
-| Push | Scale change at 10 W |
+| | |
 |---|---|
-| 3 N per kW (needed by BSS-VA) | 3.06 g |
-| 0.1 N per kW (needed by BSS-V) | 0.10 g |
-| 0.05 N per kW (pass mark) | 0.05 g |
+| Coils | 12, each 120 mm across, 20 turns, 0.34 kg of copper |
+| Current and voltage | 25 A and about 210 V in each coil |
+| Peak field in one coil | about 7 millitesla |
+| Heat lost in the coils | 215 W |
+| Left for pushing | about 685 W of each 1,000 W |
+| Can | Sealed aluminium, 3 mm thick, with a ferrite liner |
+| Mass | about 15 kg with battery |
+
+The battery and electronics ride inside the can, so no cable touches it. Commands go by infrared light.
+
+**The dummy run is a standing wave.** The same coils carry the same current, but are timed so that the wave wobbles in place. Heat and field strength match a real run, and nothing travels.
+
+## Stage 1: one kilowatt on a scale
+
+| Push | Scale change |
+|---|---|
+| 0.1 N per kW (needed by BSS-V) | 10.2 g |
+| 0.01 N per kW | 1.0 g |
+| 0.005 N per kW (pass mark) | 0.5 g |
 
 **Parts**
 
 | Part | Quantity |
 |---|---|
-| Aluminium tube, 90 mm bore, with two bolted and gasketed ends | 1 |
-| 2.45 GHz signal source | 1 |
-| 16-way splitter, 4 outputs terminated | 1 |
-| Digital phase shifter | 12 |
-| 1 W amplifier module | 12 |
-| Short probe antenna with connector | 12 |
-| Absorber block, 90 mm | 2 |
-| 10 W resistor load and radio switch | 1 |
-| Microcontroller, temperature sensor, infrared receiver | 1 |
-| Lithium iron phosphate battery with fuse, 50 W or more | 1 |
-| Scale, 5 kg by 0.01 g, with data output | 1 |
-| Draft shield and a heavy, level table | 1 |
-| 2.45 GHz leakage meter | 1 |
+| Litz-wire coil, 20 turns, 120 mm, in four segments | 12 |
+| Film capacitors to tune each coil to 20 kHz, rated 1,000 V | 12 sets |
+| Transistor bridge driver, 20 kHz | 12 |
+| Microcontroller that sets the timing of all 12 | 1 |
+| Battery, 48 V, able to give 1 kW for 10 seconds, with fuse and cutoff | 1 |
+| Aluminium can with bolted lid, ferrite liner, plastic coil former | 1 |
+| Infrared receiver, temperature sensors, power meter | 1 set |
+| Scale, 30 kg by 0.1 g, with data output | 1 |
+| Wooden stand, 0.4 m tall, to keep the engine away from the scale | 1 |
+| Draft shield | 1 |
+| Magnetic field meter covering 20 kHz | 1 |
 
 **Steps**
 
-1. Check the scale with a 0.05 g weight. It must read correctly ten times running.
-2. Check for radio leakage. Tape any seam that leaks.
-3. Stand the engine on the scale in the draft shield. Wait until the reading holds within 0.01 g for five minutes.
-4. Run for 20 seconds, then rest for five minutes.
-5. Do 20 runs each of: wave up, wave down, dummy load. A computer picks the order and hides it until the end.
-6. Lay the engine on its side and repeat. The scale should then show no change.
+1. Check the scale with a 0.5 g weight, ten times running.
+2. Run at low power and measure the field outside the can. Fix leaks before going higher.
+3. Check that the scale's own electronics ignore the engine: run it beside the scale, not on it. The reading must not move.
+4. Put the engine on the stand. Run for 10 seconds, then rest for five minutes.
+5. Do 20 runs each of: wave up, wave down, standing wave. A computer picks the order and hides it until the end.
+6. Lay the engine on its side and repeat. The scale should show no change.
 
-**Pass:** wave up and wave down differ from the dummy load by at least 0.05 g in opposite directions, and the sideways runs show nothing.
+**Pass:** wave up and wave down differ from the standing wave by at least 0.5 g in opposite directions, and the sideways runs show nothing.
 
-**If it fails,** the engine as built pushes less than about 0.05 N per kW. BSS-VA cannot fly, and BSS-V's travel times no longer hold.
+**The battery is a second witness.** Real pushing takes power. At 0.1 N the engine must draw about 400 W more than in the standing-wave runs. If the scale moves and the power draw does not, suspect the measurement.
 
-## Stage 2: one kilowatt in vacuum
+**If it fails,** the engine as built pushes less than 0.005 N per kW, about a twentieth of what BSS-V needs.
 
-The engine hangs at one end of a 1 m beam, with an equal weight at the other. A steel wire 1.6 mm thick and 1 m long holds the beam. A sideways push twists the wire.
+## Stage 2: ten kilowatts in vacuum
+
+The same coil layout, built for higher current, hangs at one end of a 1 m beam with an equal weight at the other. A steel wire holds the beam, and a sideways push twists it.
 
 | | |
 |---|---|
-| Load on the wire | 60 kg, at 293 MPa. Music wire holds several times that |
-| Movement for 1 micronewton | 4.9 micrometres at the beam end |
-| Swing period | 108 s, held still by a small feedback coil |
-| Run length | 60 s, warming the engine by about 4.5 °C |
-| Runs a day | 12, so it cools between runs |
-| Design noise | 0.3 micronewtons per run |
+| Load on the wire | 80 kg at 308 MPa. Music wire holds several times that |
+| Movement for 1 micronewton | 3.1 micrometres if held steady, 2.0 for a 10 s run |
+| Warming in each run | about 4 °C |
+| Design noise | 1 micronewton per run |
 
 **Parts**
 
@@ -83,49 +98,49 @@ The engine hangs at one end of a 1 m beam, with an equal weight at the other. A 
 | Vacuum chamber, about 1.5 m across, reaching 0.0001 Pa | rented or shared |
 | Beam, wire, clamps, and a catch in case the wire breaks | 1 set |
 | Laser displacement sensor, better than 0.1 micrometre | 2 |
-| Feedback coil and magnet, calibrated with known weights | 1 |
-| Solid-state 2.45 GHz amplifiers, 1 kW in total | 12 channels |
-| 48 V battery, 40 A, in a pressure-tight can | 1 |
-| Magnetic shield around the engine, plus a field sensor | 1 |
+| Feedback coil, calibrated with known weights | 1 |
+| Coil stack and drivers for 10 kW | 1 |
+| 400 V battery, 27 A, in a pressure-tight can | 1 |
+| Magnetic shield and field sensor | 1 |
 | Turntable for facing the engine four ways | 1 |
-| Cooled absorber for the open-end check | 1 |
 
 **False thrusts to beat**
 
 | Source | Uncontrolled, micronewtons | Controlled | How |
 |---|---|---|---|
-| Earth's magnetic field on the wiring | 38 | 0.01 | Twisted pairs, magnetic shield |
-| Leftover gas on warm walls | 8.5 | 0.04 | Pump to 0.0001 Pa |
-| Parts shifting as they warm | 0.6 | 0.03 | Level carefully, low-expansion mounts |
-| Leaking gas | 0.5 | 0.001 | Helium leak check |
-| Uneven heat glow | 0.012 | 0.006 | Even black coating |
+| The wave pushing on the chamber's metal | 650 | 0.03 | Aluminium can around the engine |
+| Earth's magnetic field on battery wiring | 26 | 0.005 | Twisted pairs, magnetic shield |
+| Leftover gas on warm walls | 25 | 0.13 | Pump to 0.0001 Pa |
+| Parts shifting as they warm | 0.8 | 0.04 | Careful levelling |
+| Uneven heat glow | 0.03 | 0.02 | Even black coating |
 
-The first line is more than ten times the push of light. It is the kind of error that fooled earlier tests of similar engines.
+The first line matters most. A moving magnetic wave pushes on any metal nearby, just as a linear motor does. That is real force on the wrong thing.
 
 **Steps**
 
-1. **Prove the balance.** Open one end so the wave escapes into the cooled absorber. The balance must read about 3.3 micronewtons at 1 kW, the known push of light. If it cannot, stop and fix it.
-2. **Seal the engine.** Light now stays inside, so known physics predicts zero.
-3. Do 40 runs forward, 40 reversed and 40 with the dummy load, in hidden random order.
-4. Repeat with the engine facing four directions. Real thrust turns with the engine. A magnetic error follows the Earth instead.
-5. Repeat at three gas pressures. Real thrust does not fade as the gas is removed.
+1. Prove the balance by applying a known 1 micronewton push with the feedback coil.
+2. Do 40 runs forward, 40 reversed and 40 standing, in hidden random order.
+3. Repeat facing four directions. Real thrust turns with the engine.
+4. Repeat at three gas pressures. Real thrust does not fade as gas is removed.
+5. Move a metal plate near the can. The reading must not change.
 
-**Pass:** at least 0.25 micronewtons at 1 kW, reversing with the wave, absent with the dummy load, turning with the engine and unchanged by pressure. Then a second laboratory repeats it.
+**Pass:** at least 0.8 micronewtons at 10 kW, reversing with the wave, absent when it stands still and turning with the engine. Then a second laboratory repeats it.
 
 ## One question the sealed can raises
 
-The can keeps gas out of the result, but it also keeps out loose charged particles. In the BDECAD model those count as dark matter. So a sealed test only finds dark matter that passes through metal.
+At 20 kHz, 3 mm of aluminium cuts the wave about 150 times, so the wave stays in the can. The engine can then only push dark matter that passes through metal and into the can.
 
-If the model says the engine needs the loose charged kind, test it unsealed in stage 2 with a measured plasma around it. That version is expected to push, as plasma thrusters do. The claim would then be tested by checking whether it pushes **more** than the measured plasma can explain.
+If the model says the engine needs loose charged particles instead, use an open engine in stage 2 with a measured plasma around it. That version is expected to push, as known plasma thrusters do. The claim would be tested by whether it pushes **more** than the measured plasma explains.
 
 **Decide which kind the model predicts before running anything.**
 
 ## Safety
 
-- 2.45 GHz waves burn, and eyes are most at risk. The power must cut off if an end cap opens. Never run stage 1 open.
-- Keep leakage below 5 mW per square centimetre at 5 cm, the US limit for microwave ovens, and aim far lower.
-- Lithium batteries need a fuse and a fire-safe place to charge.
-- Stage 2 has serious hazards from the vacuum chamber, high current and 1 kW of microwaves. It needs a trained lab.
+- **High voltage:** the tuned coils carry about 210 V in stage 1 and more in stage 2, enough to kill. Capacitors stay charged after power is off. Fit bleed resistors, and cut the power when the lid opens.
+- **Magnetic field:** low frequency does not make it harmless. At 20 kHz, strong fields can trigger nerves and heat rings, tools and other metal. The [ICNIRP 2010 limits](https://neuron.yale.edu/ftp/ted/tmp/ICNIRP2010.pdf) are 27 microtesla for the public and 100 for workers. The estimate at 0.4 m is about 18 bare and 0.1 through the can. Measure it.
+- **Pacemakers and implants** can be disturbed below those limits. Anyone with one stays out of the room.
+- **Hearing:** 20 kHz is at the edge of hearing. Coils can whine loudly without seeming to, so wear ear protection.
+- **Stage 2** needs a trained lab.
 
 ## Fix these before the first run
 
