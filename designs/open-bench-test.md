@@ -21,6 +21,8 @@ The tube hangs from its own frame, through the holes in the plates, without touc
 
 In the BDECAD model, the loose electrons in aluminium are bodies smaller than a hydrogen atom. The wave grips them, they pull the tube along, and the engine gets the equal and opposite push.
 
+**To build it from parts on sale now, use the [shopping list](step-a-parts.md).** That version runs at 15 A with a slightly different tube, so its prediction is 1.4 g, not 2.5 g.
+
 **Extra parts**
 
 | Part | Quantity |
