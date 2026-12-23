@@ -57,7 +57,7 @@ Low frequency is safer than microwaves for heating the body, but strong fields a
 | Engine | 5 t |
 | Structure, debris shield, radiation magnet | 15 t |
 | Payload with crew quarters | 40 t |
-| Total | 110 t, within BSS-H's 129 t |
+| Total | 110 t, within BSS-H's estimated 195 t |
 | Starting thrust | 15 kN |
 
 BSS-H carries it to orbit with the reactor off. The reactor starts for the first time in a high orbit.

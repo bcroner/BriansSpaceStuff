@@ -21,10 +21,23 @@ Three of these reach everywhere except the polar regions. The delay is about hal
 
 ## BSS-L: low-orbit broadband
 
-- **Mass:** 1,500 kg. About 28 kg of argon covers 10 years and disposal.
-- **Reference to beat:** Starlink V3 at 1 Tbit/s down per satellite. SpaceX has also announced a 10 Tbit/s generation.
-- **Our lead would be openness:** published laser-link and docking standards, so satellites from many builders can join one network.
-- **Not done:** the radio payload is not sized yet, so no speed is claimed.
+| | |
+|---|---|
+| Downlink | 1 Tbit/s, through 2,009 beams of about 500 Mbit/s |
+| Beam | 14 km across on the ground, 0.27 W of radio power each |
+| Antennas | Four 1.2 m phased arrays at 11.7 GHz |
+| Solar array and battery | 13.5 kW, 44 m2, 13.5 kWh |
+| Mass | about 1,150 kg with 15 % allowance |
+| Propellant | 28 kg of argon for 10 years and disposal |
+| Per BSS-H launch | up to 148 by mass. Whether that many fit in the bay is not checked |
+
+**Against Starlink V3:** the downlink matches at 1 Tbit/s. The lower mass, 1,150 kg against about 1,500 kg, is not a real lead, because a paper mass estimate can easily be wrong by more than that. SpaceX has also announced a 10 Tbit/s generation.
+
+**Our lead would be openness:** published laser-link and docking standards, so satellites from many builders can join one network.
+
+**Hardest parts:** each frequency is reused about 126 times in view, which needs very clean beams. The band also needs an international licence shared with other operators.
+
+The numbers come from `model/broadband.py`, with output in [RESULTS_broadband.md](../RESULTS_broadband.md).
 
 ## BSS-P: polar imaging
 

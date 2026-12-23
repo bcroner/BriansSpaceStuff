@@ -27,7 +27,7 @@ def held(dry, isp, dv):
     return dry*(math.exp(dv/isp/G0)-1)
 
 
-def bss_h(ship_dry=160e3, booster_dry=420e3, reuse=True):
+def bss_h(ship_dry=169e3, booster_dry=431e3, reuse=True):
     r1 = held(booster_dry, 431, 1200) if reuse else 0
     r2 = held(ship_dry, 360, 600) if reuse else 0
     return dict(s1=(3500e3, booster_dry, 66.3e6, 66.3e6*438/410, 438, r1), s2=(800e3, ship_dry, 10e6, 458, r2),
@@ -215,12 +215,12 @@ def main():
     print("## BSS-H with that correction\n\n"+head, flush=True)
     show("BSS-H, both stages reused", dict(bss_h(), pad=pad), 40e3, 260e3)
     show("BSS-H, expended", dict(bss_h(reuse=False), pad=pad), 80e3, 330e3)
-    print("\n## If the dry masses grow (payload in t, both stages reused)\n")
-    print("| ship dry t | booster 420 t | booster 500 t | booster 580 t |\n|---|---|---|---|", flush=True)
-    for d in (160e3, 200e3, 240e3, 280e3):
-        print(f"| {d/1e3:.0f} | "+" | ".join(
-            f"{max_payload(dict(bss_h(ship_dry=d, booster_dry=q), pad=pad), 5e3, 280e3)[0]/1e3:.0f}"
-            for q in (420e3, 500e3, 580e3))+" |", flush=True)
+    print("\n## With the mass estimates from model/ship_mass.py\n")
+    print("| case | ship dry t | booster dry t | payload t, both reused |\n|---|---|---|---|", flush=True)
+    for name, d, q in (("everything light", 143e3, 348e3), ("best estimate", 169e3, 431e3),
+                       ("ship heavy", 209e3, 431e3), ("everything heavy", 209e3, 554e3)):
+        pl = max_payload(dict(bss_h(ship_dry=d, booster_dry=q), pad=pad), 5e3, 330e3)[0]
+        print(f"| {name} | {d/1e3:.0f} | {q/1e3:.0f} | {pl/1e3:.0f} |", flush=True)
 
 
 if __name__ == "__main__":

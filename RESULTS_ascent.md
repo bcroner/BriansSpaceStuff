@@ -15,14 +15,14 @@ The simulation is too kind by 279 m/s for Falcon 9 and 368 m/s for Delta IV Medi
 
 | rocket | simulated t | published t | liftoff t | thrust/weight | peak air pressure kPa | staging | orbit |
 |---|---|---|---|---|---|---|---|
-| BSS-H, both stages reused | 209.8 | - | 5090 | 1.33 | 27 | 206 s, 96 km, 3.20 km/s | 8.9 min |
-| BSS-H, expended | 284.0 | - | 5164 | 1.31 | 26 | 215 s, 101 km, 3.38 km/s | 9.3 min |
+| BSS-H, both stages reused | 195.4 | - | 5095 | 1.33 | 27 | 205 s, 96 km, 3.18 km/s | 8.9 min |
+| BSS-H, expended | 272.1 | - | 5172 | 1.31 | 26 | 215 s, 101 km, 3.37 km/s | 9.3 min |
 
-## If the dry masses grow (payload in t, both stages reused)
+## With the mass estimates from model/ship_mass.py
 
-| ship dry t | booster 420 t | booster 500 t | booster 580 t |
+| case | ship dry t | booster dry t | payload t, both reused |
 |---|---|---|---|
-| 160 | 210 | 185 | 163 |
-| 200 | 161 | 137 | 115 |
-| 240 | 113 | 88 | 66 |
-| 280 | 65 | 40 | 18 |
+| everything light | 143 | 348 | 254 |
+| best estimate | 169 | 431 | 195 |
+| ship heavy | 209 | 431 | 147 |
+| everything heavy | 209 | 554 | 111 |
