@@ -20,6 +20,19 @@ The engine makes a strong, low-frequency magnetic wave that slides along a row o
 | Assumed push at low speed | 3 N per kW |
 | Assumed efficiency | 70 % of electrical power becomes motion |
 
+### Firing order
+
+The plates stand in a row from front to back. They fire in series, and the wave runs opposite to the direction of travel. The dark matter is thrown with the wave, and the craft gets the equal and opposite push.
+
+| To go | Plates fire | Wave runs |
+|---|---|---|
+| Forward | 1, 2, 3 ... 12, front to back | Backward |
+| Backward, or to brake | 12, 11, 10 ... 1, back to front | Forward |
+
+Each plate fires a sixth of a cycle after the one before, so plates 1 and 7 fire together. At 20 kHz that is 8.3 millionths of a second between plates.
+
+The plates also push on each other, but those pushes cancel inside the craft. Only what the wave throws can move the craft.
+
 Even a working engine cannot give out more energy than it takes in. Thrust therefore falls as speed rises. The wave must also move faster than the craft, so the frequency climbs with speed:
 
 | | Craft speed | Frequency | Best push |

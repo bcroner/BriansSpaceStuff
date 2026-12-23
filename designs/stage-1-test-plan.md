@@ -14,10 +14,12 @@ Written 23 December 2026, before any engine was built. If a rule changes, record
 | Rest between runs | 5 minutes |
 | Reading | Average of the last 5 seconds of the run, minus the average of the 10 seconds before it |
 
+**Predicted direction:** the engine moves opposite to the wave. Wave up pushes the engine down, so the scale reads more. A shift the other way does not pass.
+
 **Pass, all four needed**
 
-1. Wave up lowers the average reading by at least 0.5 g compared with the standing wave, or raises it by that much.
-2. Wave down shifts it by at least 0.5 g the opposite way.
+1. Wave up **raises** the average reading by at least 0.5 g compared with the standing wave.
+2. Wave down **lowers** it by at least 0.5 g.
 3. Each shift is at least five times its own uncertainty.
 4. Runs on the side shift the reading by less than 0.1 g.
 
@@ -26,5 +28,9 @@ Written 23 December 2026, before any engine was built. If a rule changes, record
 **A run may be thrown out only if** the battery cuts off, the scale loses its data link, or the reading drifts more than 0.2 g in the 10 seconds before it. This is decided before the shuffle is revealed.
 
 **Fail:** anything else. The result is then "this engine pushes less than 0.005 N per kW", and BSS-V and BSS-VA are marked as not supported.
+
+**Changes to this plan**
+
+- 23 December 2026, before any engine was built: the pass rule now names a direction, because the model predicts one. Either direction passed before.
 
 **Every result gets published here,** pass or fail, with the raw data.

@@ -78,7 +78,7 @@ The battery and electronics ride inside the can, so no cable touches it. Command
 5. Do 20 runs each of: wave up, wave down, standing wave. A computer picks the order and hides it until the end.
 6. Lay the engine on its side and repeat. The scale should show no change.
 
-**Pass:** wave up and wave down differ from the standing wave by at least 0.5 g in opposite directions, and the sideways runs show nothing.
+**Pass:** wave up and wave down differ from the standing wave by at least 0.5 g, wave up reading heavier and wave down lighter, and the sideways runs show nothing.
 
 **The battery is a second witness.** Real pushing takes power. At 0.1 N the engine must draw about 400 W more than in the standing-wave runs. If the scale moves and the power draw does not, suspect the measurement.
 
