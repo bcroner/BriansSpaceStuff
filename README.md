@@ -19,7 +19,7 @@ Starship has flown and these have not. An advantage here is a calculation, not a
 | Idea | Status in this repository |
 |---|---|
 | Hydrogen and oxygen rockets | Used as asked, on both stages |
-| Dark matter vectoring engine | BSS-V and BSS-VA are designed around it, assuming it works. No test has shown that yet, so BSS-N uses proven physics and carries a test bay |
+| Dark matter vectoring engine | BSS-V and BSS-VA are designed around it, assuming it works. No test has shown that yet, and the [bench test](designs/engine-bench-test.md) is how to find out. Until then, BSS-N uses proven physics and carries a test bay |
 | Uranium-238 fission reactor | U-238 cannot sustain a chain reaction alone. The fuel is about 80 % U-238 with just under 20 % U-235 to keep it going |
 | Magnetic fields against debris | Debris is not charged, so a 10 T field takes under 0.1 % of a fragment's energy. Layered shields stop debris. The magnet is used against radiation |
 
@@ -27,6 +27,7 @@ Starship has flown and these have not. An advantage here is a calculation, not a
 
     python3 model/sizing.py      # writes the contents of RESULTS.md, needs no packages
     python3 model/bss_v.py       # writes the contents of RESULTS_BSS-V.md
+    python3 model/bench_test.py  # writes the contents of RESULTS_bench-test.md
     python3 drawings/lineup.py   # redraws the lineup, needs matplotlib
 
 ## Before anyone builds from this

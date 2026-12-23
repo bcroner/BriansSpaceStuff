@@ -13,7 +13,7 @@ The engine sends electromagnetic waves through those bodies, throws them one way
 | | |
 |---|---|
 | Input | Electricity only |
-| Emitters | A ring of 12, each separately controlled |
+| Emitters | 12 in three rings of four, each separately controlled |
 | Steering | Changing the timing between emitters tilts the wave. No moving nozzle |
 | Reverse | The wave runs the other way, so the craft brakes without turning round |
 | Assumed push at low speed | 3 N per kW |
@@ -71,17 +71,11 @@ The BSS-V engine mount also accepts plasma thrusters. If the new engine falls sh
 
 ## Checking the assumption
 
-Build this before either vehicle:
-
-1. Seal the engine in a closed box, in a vacuum, on a thrust balance.
-2. Run it at 1 kW. Light alone could give 3.3 millionths of a newton.
-3. Turn it round. The thrust must turn with it.
-4. Swap in a dummy load that draws the same power and gives the same heat. The thrust must vanish.
-5. Repeat in a second laboratory.
+Run the [two-stage bench test](engine-bench-test.md) before building either vehicle. The first stage needs only 10 W and a lab scale, and it can detect the push both vehicles rely on.
 
 | Measured push at 1 kW | What it means |
 |---|---|
-| 0.0000033 N or less | No more than light. Use the plasma thrusters |
+| 0.0000033 N or less | No more than light could give. Use the plasma thrusters |
 | 0.01 N | A major discovery. Good for probes |
 | 0.1 N | BSS-V works nearly as designed |
 | 3 N | BSS-VA works too |
