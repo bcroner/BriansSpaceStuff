@@ -25,6 +25,8 @@ A free 20 kHz wave is 15 km long, far too big to launch from a small antenna. So
 
 **The wave's speed limits the push.** The best any moving wave can do is one newton for each watt divided by its speed in metres per second. At 4 km/s that is 0.25 N per kW. A slower wave pushes harder, but it cannot push a craft that is already moving faster than the wave.
 
+**Do the [open test](open-bench-test.md) first.** It uses the same plates to push on things known to respond, which proves the drive and the scale.
+
 ## The test engine
 
 | | |
@@ -80,7 +82,7 @@ The battery and electronics ride inside the can, so no cable touches it. Command
 
 **Pass:** wave up and wave down differ from the standing wave by at least 0.5 g, wave up reading heavier and wave down lighter, and the sideways runs show nothing.
 
-**The battery is a second witness.** Real pushing takes power. At 0.1 N the engine must draw about 400 W more than in the standing-wave runs. If the scale moves and the power draw does not, suspect the measurement.
+**The battery is a second witness.** Real pushing takes power. At 0.1 N the engine must use at least 400 W beyond the heat in its coils and drivers. If the scale moves and that power is not there, suspect the measurement.
 
 **If it fails,** the engine as built pushes less than 0.005 N per kW, about a twentieth of what BSS-V needs.
 

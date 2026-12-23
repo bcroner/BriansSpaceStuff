@@ -19,7 +19,7 @@
 - all plates: 316 W lost, peak field in one 12 mT
 - 20 kHz fades by 63 % in 0.49 mm of copper, so an uncut copper disc would block the wave
 - of 1 kW from the battery, 584 W is left for pushing after 10 % inverter loss and coil heat, so the most it can push is 146 mN
-- a real push of 0.1 N must draw 400 W more than the standing-wave runs do
+- a real push of 0.1 N must take at least 400 W on top of coil and inverter heat
 - 20 kHz fades by 63 % in 0.60 mm of aluminium; a 3 mm can cuts it about 147 times
 - worst-case field 0.4 m away, one coil, bare: 8 microtesla; through the can 0.1
 

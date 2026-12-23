@@ -23,7 +23,7 @@ Written 23 December 2026, before any engine was built. If a rule changes, record
 3. Each shift is at least five times its own uncertainty.
 4. Runs on the side shift the reading by less than 0.1 g.
 
-**Also reported, whatever it shows:** power drawn in travelling and standing runs. A push of 0.1 N needs about 400 W extra. A shift without the matching power counts as an error to find, not a pass.
+**Also reported, whatever it shows:** battery power, and the heat in the coils and drivers worked out from their temperature rise. A push of 0.1 N needs at least 400 W beyond that heat. A shift without the matching power counts as an error to find, not a pass.
 
 **A run may be thrown out only if** the battery cuts off, the scale loses its data link, or the reading drifts more than 0.2 g in the 10 seconds before it. This is decided before the shuffle is revealed.
 
@@ -32,5 +32,7 @@ Written 23 December 2026, before any engine was built. If a rule changes, record
 **Changes to this plan**
 
 - 23 December 2026, before any engine was built: the pass rule now names a direction, because the model predicts one. Either direction passed before.
+- 23 December 2026, before any engine was built: corrected the power check. It compared travelling runs with standing-wave runs, but a standing wave also gives power to anything it grips. The check now uses battery power minus measured heat.
+- 23 December 2026: the [open test](open-bench-test.md) must pass first, to show that the plates, scale and power check work.
 
 **Every result gets published here,** pass or fail, with the raw data.

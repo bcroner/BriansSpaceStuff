@@ -47,7 +47,7 @@ def main():
     P(f"- 20 kHz fades by 63 % in {skin(F0, 5.3e7)*1e3:.2f} mm of copper, so an uncut copper disc would block the wave")
     left = 1000*.9-n*loss
     P(f"- of 1 kW from the battery, {left:.0f} W is left for pushing after 10 % inverter loss and coil heat, so the most it can push is {left/vw*1e3:.0f} mN")
-    P(f"- a real push of 0.1 N must draw {.1*vw:.0f} W more than the standing-wave runs do")
+    P(f"- a real push of 0.1 N must take at least {.1*vw:.0f} W on top of coil and inverter heat")
     d = skin(F0)
     att = math.exp(3e-3/d)
     P(f"- 20 kHz fades by 63 % in {d*1e3:.2f} mm of aluminium; a 3 mm can cuts it about {att:.0f} times")
