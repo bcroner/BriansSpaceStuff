@@ -42,9 +42,31 @@ These use simple tank and engine fractions. The part-by-part estimate below is h
 | Growth allowance, 20 % | 38 t |
 | **Left for landers and cargo** | **7 t** |
 
-**A 400 t ship can only leave.** 4.5 km/s is one departure burn. Slowing down at Mars and coming home need more hydrogen, sent ahead or made there. Leaving out the magnet frees 46 t. A real round trip needs a larger ship or several launches of supplies, and that is the next design step.
+**A 400 t ship like this can only leave.** 4.5 km/s is one departure burn. The Mars version below fixes that with separate, droppable hydrogen modules.
 
 The numbers come from `model/nuclear_ship.py`, with output in [RESULTS_nuclear-ship.md](../RESULTS_nuclear-ship.md).
+
+## Mars and back
+
+The crew ship has three reactors and a cabin. Hydrogen comes in standard modules that are dropped when empty. Six people go, and they land on Earth in a capsule.
+
+| | |
+|---|---|
+| Crew ship without hydrogen | 153 t, or 199 t with the 38 t radiation magnet and its allowance |
+| Hydrogen module | 145 t of hydrogen in a 29 t tank, 12.5 m wide and 22 m long. Fits one BSS-H launch |
+
+| Case | Mass in Earth orbit | BSS-H launches |
+|---|---|---|
+| Easiest window (June 2035), no magnet | 404 t | 4 |
+| Hardest window (2041), no magnet | 480 t | 5 |
+| Easiest window, with magnet | 517 t | 6 |
+| Hardest window, with magnet | 614 t | 6 |
+
+The trip takes 200 to 210 days each way, with 480 to 540 days at Mars. A methane ship doing the same trip without a magnet would need 791 to 1,140 t in Earth orbit, about twice as much.
+
+**Not included yet:** the lander and surface base, which would go ahead on their own ship. Hydrogen must stay cold for more than two and a half years. The engines burn for up to 153 minutes in total, longer than any such reactor has run.
+
+The numbers come from `model/mars_trip.py`, with output in [RESULTS_mars-trip.md](../RESULTS_mars-trip.md).
 
 ## Fuel: mostly uranium-238
 
