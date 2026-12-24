@@ -4,14 +4,14 @@ Each row is updated when a design milestone changes it. Everything about our des
 
 | Benchmark | Ours | SpaceX | Who leads on paper | Main weakness |
 |---|---|---|---|---|
-| Payload to low orbit, both stages reused | BSS-H: 191 t (93 to 258 t) | Starship V3: over 100 t (goal) | BSS-H | Mass is estimated, not designed. The heavy case loses |
-| Payload per tonne at liftoff | 3.7 % | about 1.9 % | BSS-H | Same |
-| Cost to low orbit, 50 flights a rocket | BSS-H: $136 a kg | Starship V3: $101 a kg, same formula | **SpaceX** | Hydrogen, build cost and sea recovery |
+| Payload to low orbit, both stages reused | BSS-H: 184 t (84 to 251 t) | Starship V3: over 100 t (goal) | BSS-H | Mass is estimated, not designed. The heavy case loses |
+| Payload per tonne at liftoff | 3.6 % | about 1.9 % | BSS-H | Same |
+| Cost to low orbit, 50 flights a rocket | BSS-H: $142 a kg | Starship V3: $101 a kg, same formula | **SpaceX** | Hydrogen, build cost and sea recovery |
 | Proven in flight | Nothing yet | Both stages caught, 24 Starlink V3 delivered (21 and 22 Dec 2026) | **SpaceX** | |
 | Payload share, 6 km/s deep-space burn | BSS-N: 31 % | methane ship: 15 % | BSS-N | No nuclear thermal engine has flown. The methane figure uses simpler, kinder assumptions |
 | Mass in Earth orbit for a crew Mars round trip, no lander | BSS-N: 404 to 480 t | methane ship, our estimate: 791 to 1,140 t | BSS-N | Needs hydrogen coolers that have not flown |
 | Low-orbit satellite downlink | BSS-L: 1 Tbit/s | Starlink V3: 1 Tbit/s, 10 announced | SpaceX | Theirs is flying |
-| Broadband added per launch | BSS-L on BSS-H: 148 Tbit/s (72 if heavy) | Starlink V3 on Starship: 60 Tbit/s planned | BSS-L | Both the rocket and the satellite are paper designs |
+| Broadband added per launch | BSS-L on BSS-H: 143 Tbit/s (65 if heavy) | Starlink V3 on Starship: 60 Tbit/s planned | BSS-L | Both the rocket and the satellite are paper designs |
 
 BSS-V is left out because its engine has no supporting evidence yet.
 
@@ -38,6 +38,9 @@ BSS-V is left out because its engine has no supporting evidence yet.
 | 24 Dec 2026 | Cost, `model/cost.py` | BSS-H loses: $136 a kg against $101 |
 | 24 Dec 2026 | Loaded return, `model/loaded_return.py` | Ship can bring 50 t home. Not a full load |
 | 24 Dec 2026 | Geostationary satellite, `model/geo_satellite.py` | BSS-G at 5,087 kg, inside 6,000 |
+| 24 Dec 2026 | Pad catch and steel tanks, `model/catch.py` | Both rejected: they lose more payload than they save |
+| 24 Dec 2026 | Five landing engines on the ship | Loads up to about 165 t can come home. BSS-H 191 to 184 t |
+| 24 Dec 2026 | Cost paths, `model/cost_down.py` | Cheaper than Starship in 12 % of cases |
 | 23 Dec 2026 | Broadband satellite sized, `model/broadband.py` | BSS-L reaches 1 Tbit/s at about 1,150 kg |
 
 **Why the launcher figure rose.** The first estimate charged BSS-H the same total climb losses as Delta IV Medium. That rocket has a very weak upper stage, so it loses far more to gravity than BSS-H would. The simulation flies each rocket with its own thrust. It overshoots both check rockets by about 10 %, so BSS-H pays a 368 m/s penalty, which is the larger of the two errors.

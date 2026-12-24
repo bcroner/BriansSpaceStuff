@@ -31,7 +31,7 @@ Three of these reach everywhere except the polar regions. The delay is about hal
 | Solar array and battery | 13.5 kW, 44 m2, 13.5 kWh |
 | Mass | about 1,150 kg with 15 % allowance |
 | Propellant | 28 kg of argon for 10 years and disposal |
-| Per BSS-H launch | 148. Weight is the limit, since at least 160 fit even in a small bay ([RESULTS_packing.md](../RESULTS_packing.md)). 72 if every rocket part comes out heavy |
+| Per BSS-H launch | 143. Weight is the limit, since at least 160 fit even in a small bay ([RESULTS_packing.md](../RESULTS_packing.md)). 65 if every rocket part comes out heavy |
 
 **Against Starlink V3:** the downlink matches at 1 Tbit/s. The lower mass, 1,150 kg against about 1,500 kg, is not a real lead, because a paper mass estimate can easily be wrong by more than that. SpaceX has also announced a 10 Tbit/s generation.
 

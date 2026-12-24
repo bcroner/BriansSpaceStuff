@@ -3,41 +3,41 @@
 | | Booster | Ship |
 |---|---|---|
 | Propellant (6 parts oxygen to 1 hydrogen by mass) | 3,300 t | 1,000 t |
-| Dry mass (estimated part by part) | 423 t | 181 t |
+| Dry mass (estimated part by part) | 423 t | 187 t |
 | Specific impulse in vacuum | 434 s | 458 s |
-| Engines | 37 of 1.79 MN | 5 of 2 MN, plus 3 for landing |
+| Engines | 37 of 1.79 MN | 5 of 2 MN, plus 5 for landing |
 | Diameter | 14 m | 14 m |
 | Tank length | 62 m | 19 m |
-| Recovery | Glides tilted, lands on a platform at sea on 5 engines | Falls belly-first, lands on 3 engines |
+| Recovery | Glides tilted, lands on a platform at sea on 5 engines | Falls belly-first, lands on 5 engines |
 
-Liftoff mass is 5,095 t and thrust is 66.3 MN. Payload to a 200 km orbit:
+Liftoff mass is 5,094 t and thrust is 66.3 MN. Payload to a 200 km orbit:
 
 | Case | Ship dry | Booster dry | Payload, both reused |
 |---|---|---|---|
-| Everything comes out light | 152 t | 341 t | 258 t |
-| **Best estimate** | **181 t** | **423 t** | **191 t** |
-| Ship heavy | 226 t | 423 t | 140 t |
-| Everything comes out heavy | 226 t | 542 t | 93 t |
+| Everything comes out light | 159 t | 341 t | 251 t |
+| **Best estimate** | **187 t** | **423 t** | **184 t** |
+| Ship heavy | 233 t | 423 t | 131 t |
+| Everything comes out heavy | 233 t | 542 t | 84 t |
 
-With neither stage reused, the best estimate is 259 t.
+With neither stage reused, the best estimate is 253 t.
 
 These come from one simulated flight, from liftoff to booster landing ([RESULTS_launcher.md](../RESULTS_launcher.md)). The ascent is checked against Falcon 9 and Delta IV Medium ([RESULTS_ascent.md](../RESULTS_ascent.md)), and the masses are in [RESULTS_ship-mass.md](../RESULTS_ship-mass.md). `RESULTS.md` still shows the simple first estimate of 129 t. The [benchmarks page](../BENCHMARKS.md) lists what changed.
 
 ## Coming home
 
-**Booster.** The stages part at 87 km and 2.61 km/s. Nine engines slow the booster by about 860 m/s before thick air. It then tilts about 15 degrees and glides, which spreads the braking over a longer path. The air peaks at 120 kPa and 5.7 g, and five engines land it. This takes 173 t of propellant.
+**Booster.** The stages part at 87 km and 2.62 km/s. Nine engines slow the booster by about 860 m/s before thick air. It then tilts about 15 degrees and glides, which spreads the braking over a longer path. The air peaks at 120 kPa and 5.7 g, and five engines land it. This takes 174 t of propellant.
 
 The earlier design could not do this. It parted at 3.18 km/s and kept too little propellant, so the air pressure would have reached 200 to 470 kPa. Moving 200 t of propellant to the ship fixed it.
 
-**Ship.** It enters belly-first and peaks at about 1,400 °C on the hottest line and 2.9 g, if it holds a lift of 0.3 times its drag. That needs about 67 mm of light silica tile. The landing needs about 240 m/s, and 400 is held.
+**Ship.** It enters belly-first and peaks at about 1,400 °C on the hottest line and 2.9 g, if it holds a lift of 0.3 times its drag. That needs about 67 mm of light silica tile, or 72 mm for a full load. The landing needs about 240 m/s, and 400 is held.
 
-**Coming home loaded.** The ship can bring back about 50 t with the 22 t of landing propellant it carries. For 100 t it needs 35 t of propellant and slightly thicker tiles. It cannot land with a full 191 t, because three engines are too weak. If a full load cannot be released, a fourth landing engine or a way to drop the cargo is needed ([RESULTS_loaded-return.md](../RESULTS_loaded-return.md)).
+**Coming home loaded.** The ship can launch with, and land with, up to about 165 t, if enough propellant is set aside before launch: 34 t for 150 t of cargo. The first design had three landing engines and could manage only about 50 t. Five engines fixed that for 7 t of payload. **Crewed flights and loads that must come back stay at 150 t or less**, which also covers the engine failures below. A full 184 t load must be released in orbit ([RESULTS_loaded-return.md](../RESULTS_loaded-return.md)).
 
 ## Strength and steering
 
 | Check | Result | Limit |
 |---|---|---|
-| Booster tanks | 108 t | 113 t allowed in the mass estimate |
+| Booster tanks | 109 t | 113 t allowed in the mass estimate |
 | Thrust frame, mounts and pipes | 71 t | 81 t allowed |
 | Engine tilt to hold straight in a 75 m/s side gust | 1.6 degrees, using 19 of 37 engines | Large engines usually swivel 6 to 10 degrees |
 
@@ -80,13 +80,13 @@ It is a full-flow engine. Nearly all the hydrogen drives one turbine and nearly 
 
 | Lost from the start of the burn | Can still carry, with both landings |
 |---|---|
-| None | 191 t |
-| 1 booster engine | 184 t |
-| 3 booster engines | 170 t |
-| 1 ship engine | 168 t |
-| 1 of each | 162 t |
+| None | 184 t |
+| 1 booster engine | 178 t |
+| 3 booster engines | 163 t |
+| 1 ship engine | 161 t |
+| 1 of each | 155 t |
 
-With a full 191 t load, any of these still reaches orbit by using up the landing propellant, which loses the booster and ship. **Loads of 160 t or less keep both landings** in every case here. Crewed flights should use that limit ([RESULTS_engine-out.md](../RESULTS_engine-out.md)).
+With a full 184 t load, any of these still reaches orbit by using up the landing propellant, which loses the booster and ship. **Loads of 150 t or less keep both landings** in every case here ([RESULTS_engine-out.md](../RESULTS_engine-out.md)).
 
 ## Cost
 
@@ -94,27 +94,44 @@ With a full 191 t load, any of these still reaches orbit by using up the landing
 
 | Flights by each rocket | BSS-H | Methane booster, hydrogen ship | Starship V3 |
 |---|---|---|---|
-| 10 | $253 a kg | $227 | $173 |
-| 50 | $136 a kg | $125 | $101 |
-| 100 | $121 a kg | $112 | $92 |
+| 10 | $266 a kg | $242 | $173 |
+| 50 | $142 a kg | $132 | $101 |
+| 100 | $127 a kg | $118 | $92 |
 
-Three things cause it: about $6 million of hydrogen a launch, a rocket that may cost three times as much to build, and recovery at sea.
+**Two ideas for cutting cost were flown in simulation, and both failed.**
 
-At 50 flights each, no single fix closes the gap. All three together would bring BSS-H to about $73 a kg: hydrogen at $4 a kg, a rocket at half the price, and recovery as cheap as Starship's.
+| Version | Payload | Cost, 50 flights |
+|---|---|---|
+| Sea landing, aluminium-lithium (the design) | 184 t | $142 a kg |
+| Booster caught at the pad | 151 t | $155 |
+| Steel tanks | 157 t | $146 |
+| Both | 115 t | $175 |
 
-**A methane booster under the same hydrogen ship** costs about 8 % less a kilogram than BSS-H and uses under a quarter of the hydrogen. It carries 143 t instead of 191 t. It is kept as an option, not the design.
+Each makes a launch cheaper but loses too much payload. The last three use the older, lighter landing system, so they are about 6 t too kind. The design stays as it is, and the savings must come from price:
 
-**What the numbers rest on.** Hydrogen at $8.78 a kg is NASA's [November 2025 contract](https://www.globalhydrogenreview.com/hydrogen/25112025/nasa-awards-liquid-hydrogen-supply-contracts/), $147.2 million for 16,760 t. Starship's $90 million build cost is [an outside model](https://www.thepricer.org/how-much-does-spacex-starship-cost/), since SpaceX does not publish one. The BSS-H build cost of $280 million is our guess, and could easily be off by half. Development cost is left out for all three ([RESULTS_cost.md](../RESULTS_cost.md)).
+| Step, at 100 flights | Running total |
+|---|---|
+| As designed | $127 a kg |
+| Own hydrogen plant, $5 a kg | $112 |
+| Engines at $1.2 million | $106 |
+| Structure at $300 a kg | $98 |
+| Launch and sea recovery for $4 million | $77 |
+
+Starship is at $92 on the same formula, so BSS-H needs every step to win. With all the guesses varied, it came out cheaper in 12 % of cases: possible but unlikely.
+
+**The methane booster version** carries 136 t and uses under a quarter of the hydrogen. It is kept as an option, not the design.
+
+**What the numbers rest on.** Hydrogen at $8.78 a kg is NASA's [November 2025 contract](https://www.globalhydrogenreview.com/hydrogen/25112025/nasa-awards-liquid-hydrogen-supply-contracts/), $147.2 million for 16,760 t. Starship's $90 million build cost is [an outside model](https://www.thepricer.org/how-much-does-spacex-starship-cost/), since SpaceX does not publish one. The BSS-H build cost of $284 million is our guess, and could easily be off by half. Development cost is left out for all three ([RESULTS_cost.md](../RESULTS_cost.md), [RESULTS_cost-down.md](../RESULTS_cost-down.md), [RESULTS_catch.md](../RESULTS_catch.md)).
 
 ## Where it could beat Starship V3
 
-- **Payload:** 3.7 % of liftoff mass, against about 1.9 % (100 t of about 5,300 t).
+- **Payload:** 3.6 % of liftoff mass, against about 1.9 % (100 t of about 5,300 t).
 - **Exhaust:** mostly water vapor, with no carbon dioxide. Hydrogen made from natural gas still emits carbon elsewhere.
 - **Specific impulse:** 434 s in vacuum for the booster engine, against 350 s for the sea-level Raptor 3.
 
 ## Design choices that made the difference
 
-1. **The booster lands at sea.** Flying it back to the pad would take much more propellant. The cost is a slower turnaround.
+1. **The booster lands at sea.** Flying it back to the pad would cut payload to about 151 t. The price is a slower turnaround.
 2. **The split is a compromise.** A bigger booster lifts more, but it parts faster and is harder to bring home. At 3,300 and 1,000 t the booster survives and little payload is lost.
 3. **The body is 14 m wide.** Hydrogen fills about 73 % of the tank volume. At 14 m the rocket stands about 121 m tall, near Starship's 124 m.
 

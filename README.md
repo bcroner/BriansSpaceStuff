@@ -6,7 +6,7 @@ Free, open-source concept designs for rockets, a nuclear deep-space ship and sat
 
 | Design | What it is | Compared with SpaceX |
 |---|---|---|
-| [BSS-H](designs/launcher.md) | Reusable hydrogen/oxygen launcher | 191 t to low orbit from a 5,095 t rocket (93 t if every part comes out heavy), against a 100 t goal from about 5,300 t for Starship V3. On paper only, and at a higher cost per kilogram: about $136 against $101 |
+| [BSS-H](designs/launcher.md) | Reusable hydrogen/oxygen launcher | 184 t to low orbit from a 5,094 t rocket (84 t if every part comes out heavy), against a 100 t goal from about 5,300 t for Starship V3. On paper only, and at a higher cost per kilogram: about $142 against $101 |
 | [BSS-N](designs/deep-space-ship.md) | Reactor-powered crew ship | At 6 km/s, about 31 % of departure mass is left after propulsion, against 15 % for a methane ship. A full Mars mission with landers takes 8 to 11 launches |
 | [BSS-G](designs/satellites.md) | Geostationary satellite | One covers a third of Earth. Starlink has no such satellite, but its delay is far shorter |
 | [BSS-V and BSS-VA](designs/dark-matter-vectoring-engine.md) | Dark Matter Vectoring Engine spacecraft and aircraft | **Assumes the engine works, which is untested.** Mars at average distance in 177 days with no propellant |
@@ -33,6 +33,7 @@ Starship has flown, and both its stages have been caught. These designs have not
     python3 model/open_test.py   # writes the contents of RESULTS_open-test.md, needs numpy and scipy
     python3 tests/test_step_a.py # checks the bench-test controller code, needs no hardware
     python3 model/launcher.py    # flies the launcher up and lands the booster, needs numpy and scipy, takes minutes
+    python3 tests/test_docs.py   # checks that these pages quote the latest results
     python3 drawings/lineup.py   # redraws the lineup, needs matplotlib
 
 ## Before anyone builds from this
