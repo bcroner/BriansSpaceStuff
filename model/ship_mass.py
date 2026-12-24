@@ -20,7 +20,7 @@ def parts(tank=9.5, reuse=1.6, tile=12.0, shell=25.0, tw=60.0):
         ("Blankets, leeward half", side/2*2.5),
         ("Tank insulation", math.pi*DIA*(vh+vo)/area*1.5),
         ("Five vacuum engines, 2 MN each", 5*2e6/9.81/tw),
-        ("Three landing engines, 1.8 MN each", 3*1.8e6/9.81/70),
+        ("Five landing engines, 1.8 MN each", 5*1.8e6/9.81/70),
         ("Thrust frame and pipes", 10e6/9.81*.012),
         ("Flaps and actuators", 10e3),
         ("Landing gear, 3 % of landed mass", .03*190e3),

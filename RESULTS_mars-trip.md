@@ -22,7 +22,7 @@ Each burn empties its own tank, which is then dropped.
 | hardest window, 38 t magnet | 245, 62, 36 | 614 | 4 | 6 |
 
 - crew ship without hydrogen: 153 t, or 199 t with the magnet
-- one hydrogen module: 145 t of hydrogen, 29 t of tank, 2150 m3, 12.5 m wide and 22 m long. It fits BSS-H's 24 m bay and 193 t limit
+- one hydrogen module: 145 t of hydrogen, 29 t of tank, 2150 m3, 12.5 m wide and 22 m long. It fits BSS-H's 24 m bay and 184 t limit
 - engine burn time, whole trip: 153 min
 
 ## The same trip with methane and oxygen (380 s, tanks 5 % of propellant, engines 1 %)

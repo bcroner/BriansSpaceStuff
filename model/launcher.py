@@ -50,8 +50,8 @@ def main():
     print("Booster 3,300 t and ship 1,000 t of propellant. The booster tilts to glide and must stay under 120 kPa.\n")
     print("| case | ship dry t | booster dry t | payload t, both reused | kept for booster landing t |\n|---|---|---|---|---|", flush=True)
     best = None
-    for name, d, b in (("everything light", 152e3, 341e3), ("best estimate", 181e3, 423e3),
-                       ("ship heavy", 226e3, 423e3), ("everything heavy", 226e3, 542e3)):
+    for name, d, b in (("everything light", 159e3, 341e3), ("best estimate", 187e3, 423e3),
+                       ("ship heavy", 233e3, 423e3), ("everything heavy", 233e3, 542e3)):
         r = design(d, b)
         if name == "best estimate":
             best = r

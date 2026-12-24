@@ -165,7 +165,7 @@ def main():
         P(f"| {name} | {', '.join(f'{x[0]/1e3:.0f}' for x in r)} | {m/1e3:.0f} | {sum(mods)} | {n} |")
     P(f"\n- crew ship without hydrogen: {crew+drive:.0f} t, or {crew+drive+46:.0f} t with the magnet")
     P(f"- one hydrogen module: 145 t of hydrogen, {tank(145e3)/1e3:.0f} t of tank, {145e3*1.05/70.8:.0f} m3, 12.5 m wide and "
-      f"{145e3*1.05/70.8/(math.pi*6.25**2)+4:.0f} m long. It fits BSS-H's 24 m bay and 193 t limit")
+      f"{145e3*1.05/70.8/(math.pi*6.25**2)+4:.0f} m long. It fits BSS-H's 24 m bay and 184 t limit")
     m, r = stack((crew+drive+46)*1e3, worst["dv"])
     P(f"- engine burn time, whole trip: {sum(x[0] for x in r)/(330e3/900/G0)/60:.0f} min")
     P("\n## The same trip with methane and oxygen (380 s, tanks 5 % of propellant, engines 1 %)\n")

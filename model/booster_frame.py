@@ -40,7 +40,7 @@ def straight(order, q=27e3, v=470.0, gust=75.0, burnt=.42):
     # propellant settles to the bottom of each tank as it drains
     zo -= lo/2*burnt
     zh -= lh/2*burnt
-    parts = [(ox, zo), (h2, zh), (225e3, 3.0), (198e3, base+31), (181e3, top+22), (1000e3, top+19), (193e3, top+42)]
+    parts = [(ox, zo), (h2, zh), (225e3, 3.0), (198e3, base+31), (187e3, top+22), (1000e3, top+19), (184e3, top+42)]
     m = sum(a for a, _ in parts)
     cg = sum(a*z for a, z in parts)/m
     length = top+55

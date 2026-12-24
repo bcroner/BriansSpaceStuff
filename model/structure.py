@@ -16,7 +16,7 @@ def main():
     ox, h2 = 3300e3*6/7, 3300e3/7
     area = math.pi*R*R
     lo, lh = ox/1141*1.04/area, h2/70.8*1.04/area
-    ship = 1000e3+186e3+160e3
+    ship = 1000e3+187e3+184e3
     acc = 1.35*G0
     P(f"- booster tanks: oxygen {lo:.0f} m, hydrogen {lh:.0f} m, both 14 m across, {ULLAGE/1e5:.1f} bar of gas pressure\n")
 

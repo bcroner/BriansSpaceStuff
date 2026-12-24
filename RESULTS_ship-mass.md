@@ -10,16 +10,16 @@
 | Blankets, leeward half | 2.7 |
 | Tank insulation | 1.2 |
 | Five vacuum engines, 2 MN each | 17.0 |
-| Three landing engines, 1.8 MN each | 7.9 |
+| Five landing engines, 1.8 MN each | 13.1 |
 | Thrust frame and pipes | 12.2 |
 | Flaps and actuators | 10.0 |
 | Landing gear, 3 % of landed mass | 5.7 |
 | Landing tanks, thrusters, power, computers | 11.0 |
-| Sum | 151 |
-| Growth allowance, 20 % | 30 |
-| **Total** | **181** |
+| Sum | 156 |
+| Growth allowance, 20 % | 31 |
+| **Total** | **187** |
 
-- light and heavy cases, every figure good or bad together: 152 t and 226 t
+- light and heavy cases, every figure good or bad together: 159 t and 233 t
 - body length 49 m; Shuttle external tank for scale: 26.5 t dry for about 2,050 m3, or 13 kg per m3
 
 ## Booster

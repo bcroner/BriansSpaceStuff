@@ -6,7 +6,7 @@ not turned up. Payload is what the rocket could still carry with the same landin
 """
 from ascent import G0, PAD, bss_h, max_payload
 
-KEEP = 173e3
+KEEP = 174e3
 
 
 def carry(boost_out=0, ship_out=0, reuse=True):
@@ -22,7 +22,7 @@ def carry(boost_out=0, ship_out=0, reuse=True):
 def main():
     P = print
     P("# Results from model/engine_out.py\n")
-    m0 = 5095e3
+    m0 = 5094e3
     P("| engines lost | thrust/weight at liftoff | can still carry t | with a full load |\n|---|---|---|---|")
     full = carry()
     for b, s in ((0, 0), (1, 0), (2, 0), (3, 0), (0, 1), (1, 1)):

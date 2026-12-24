@@ -22,4 +22,4 @@ The mass estimate allows 81 t before its 20 % growth allowance.
 | oxygen on top | 61 | 86 | 1.6 degrees |
 | oxygen at the bottom | 42 | 86 | 4.0 degrees |
 
-- side push 2.4 MN on 3711 t. Large engines usually swivel 6 to 10 degrees, and half should be kept in reserve
+- side push 2.4 MN on 3708 t. Large engines usually swivel 6 to 10 degrees, and half should be kept in reserve

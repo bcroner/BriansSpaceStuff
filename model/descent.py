@@ -128,7 +128,7 @@ def booster(dry, prop, entry_dv, h0=96e3, v0=3180.0, climb=18.0, engines=9, land
 def main():
     P = print
     P("# Results from model/descent.py\n")
-    sd = 181e3
+    sd = 187e3
     P("## Ship re-entry\n")
     keep = held(sd, 360, 400)
     m = sd+.8*keep
@@ -140,11 +140,11 @@ def main():
     P(f"\n- falls belly-first at about {s['vfall']:.0f} m/s near sea level")
     th = tile(s["load"], s["t"])
     P(f"- tile thickness for the hottest line: {th*1e3:.0f} mm at 150 kg/m3 = {th*150+1.5:.1f} kg/m2 with coating and glue; 12 was assumed")
-    a3 = 3*1.79e6*.9/m
+    a3 = min(5*1.79e6*.9/m, 25)
     dv = s["vfall"]*1.0
     dt = dv/(a3-G0)
     need = 90+a3*dt+40
-    P(f"- landing: {a3/G0:.1f} g on three engines; braking burn, flip and orbit exit need about {need:.0f} m/s of the 400 held\n")
+    P(f"- landing: {a3/G0:.1f} g on five throttled engines; braking burn, flip and orbit exit need about {need:.0f} m/s of the 400 held\n")
     P("- the booster descent is worked out with the ascent, in RESULTS_launcher.md")
 
 

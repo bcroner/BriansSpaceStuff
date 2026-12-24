@@ -31,7 +31,7 @@ PAD = 368.0                                    # m/s, from the check in main()
 VAC, SEA = 434.0, 405.0                        # booster engine at 22 MPa, area ratio 28, from sizing.nozzle
 
 
-def bss_h(ship_dry=181e3, booster_dry=423e3, reuse=True, p1=3300e3, p2=1000e3, keep1=290e3):
+def bss_h(ship_dry=187e3, booster_dry=423e3, reuse=True, p1=3300e3, p2=1000e3, keep1=290e3):
     r1 = keep1 if reuse else 0
     r2 = held(ship_dry, 360, 400) if reuse else 0
     return dict(s1=(p1, booster_dry, 66.3e6, 66.3e6*VAC/SEA, VAC, r1), s2=(p2, ship_dry, 10e6, 458, r2),
@@ -71,6 +71,7 @@ def stage1(r, payload, kick, info=None):
     area = math.pi*r["dia"]**2/4
     s, t, dt = [RE, 0.0, RE*SPIN, m0], 0.0, .5
     q_max = 0
+    ground = 0.0
 
     def f(s):
         rad, vr, vt, m = s
@@ -100,13 +101,14 @@ def stage1(r, payload, kick, info=None):
         h = min(dt, (s[3]-end)/mdot+1e-9)
         s = step(s, h, f)
         t += h
+        ground += (s[2]/s[0]-SPIN)*RE*h
         if info is not None:
             _, rho = air(s[0]-RE)
             q_max = max(q_max, .5*rho*((s[2]-s[0]*SPIN)**2+s[1]**2))
         if s[0] < RE:
             return None
     if info is not None:
-        info.update(t1=t, h1=s[0]-RE, v1=math.hypot(s[2]-s[0]*SPIN, s[1]), climb=math.degrees(math.atan2(s[1], s[2]-s[0]*SPIN)), q=q_max, liftoff=m0, tw=tsl/m0/G0)
+        info.update(t1=t, range=ground, h1=s[0]-RE, v1=math.hypot(s[2]-s[0]*SPIN, s[1]), climb=math.degrees(math.atan2(s[1], s[2]-s[0]*SPIN)), q=q_max, liftoff=m0, tw=tsl/m0/G0)
     return s[:3], t
 
 
