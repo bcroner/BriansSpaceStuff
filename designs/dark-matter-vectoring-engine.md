@@ -55,9 +55,10 @@ Low frequency is safer than microwaves for heating the body, but strong fields a
 | Fuel | About 80 % uranium-238, just under 20 % uranium-235 to sustain the reaction |
 | Reactor, power conversion and radiators | 50 t (10 kg per kW, a target nobody has reached in space) |
 | Engine | 5 t |
-| Structure, debris shield, radiation magnet | 15 t |
+| Structure and debris shield | 15 t |
+| Radiation magnet | None. One would weigh about 38 t, so the crew uses a water shelter inside the payload |
 | Payload with crew quarters | 40 t |
-| Total | 110 t, within BSS-H's estimated 195 t |
+| Total | 110 t, within BSS-H's estimated 193 t |
 | Starting thrust | 15 kN |
 
 BSS-H carries it to orbit with the reactor off. The reactor starts for the first time in a high orbit.

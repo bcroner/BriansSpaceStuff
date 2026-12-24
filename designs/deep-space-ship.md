@@ -14,7 +14,7 @@ A reactor heats hydrogen, and the hydrogen leaves through a nozzle.
 | Departure mass | 400 t |
 | Hydrogen for 4.5 km/s | 160 t |
 | Burn time | 71 min |
-| Payload | 192 t, including crew quarters |
+| Everything that is not hydrogen, tanks, engines or truss | 168 t, including the cabin, magnet and supplies |
 | Uranium actually split in that burn | about 76 g |
 
 Payload share of departure mass:
@@ -26,6 +26,25 @@ Payload share of departure mass:
 | 9.0 km/s | 3 % | 4 % | 19 % |
 
 The assumed tank and engine masses are 5 %, 10 % and 20 % of propellant for tanks, and 1 %, 1 % and 4 % of departure mass for engines.
+
+These use simple tank and engine fractions. The part-by-part estimate below is heavier: 42 % at 4.5 km/s and about 31 % at 6 km/s.
+
+## What fits in 400 t
+
+| Part | Mass |
+|---|---|
+| Hydrogen for 4.5 km/s | 165 t |
+| Tanks, reactors, shield and truss | 56 t |
+| Radiation magnet, stops protons to 250 MeV | 38 t |
+| Cabin with debris shield, 750 m3 | 36 t |
+| Water shelter, life support, food for 6 people and 900 days | 49 t |
+| Power, docking, computers | 11 t |
+| Growth allowance, 20 % | 38 t |
+| **Left for landers and cargo** | **7 t** |
+
+**A 400 t ship can only leave.** 4.5 km/s is one departure burn. Slowing down at Mars and coming home need more hydrogen, sent ahead or made there. Leaving out the magnet frees 46 t. A real round trip needs a larger ship or several launches of supplies, and that is the next design step.
+
+The numbers come from `model/nuclear_ship.py`, with output in [RESULTS_nuclear-ship.md](../RESULTS_nuclear-ship.md).
 
 ## Fuel: mostly uranium-238
 
@@ -59,7 +78,7 @@ The nose therefore carries an experiment bay with a standard power and data conn
 
 **Why the magnet cannot stop debris.** A 1 g aluminium fragment at 10 km/s carries 50 kJ. Crossing the edge of a 10 T field costs it at most 28 J. Nonmetal fragments feel almost nothing.
 
-**What the magnet can do.** Radiation particles are charged. Bending a 100 MeV solar proton takes 1.5 T·m of field, and a 1 GeV cosmic ray takes 5.7 T·m. The coil must keep the field low inside the cabin. Its mass is not yet estimated and is not separated out from the 192 t payload.
+**What the magnet can do.** Radiation particles are charged. Bending a 100 MeV solar proton takes 1.5 T·m of field, and a 1 GeV cosmic ray takes 5.7 T·m. The coil must keep the field low inside the cabin. A magnet strong enough for 250 MeV protons weighs about 38 t, and one for 1 GeV cosmic rays about 108 t. The first covers most solar storms. The second is too heavy for this ship.
 
 ## What could sink it
 

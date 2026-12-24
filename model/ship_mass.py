@@ -2,7 +2,8 @@
 """Part-by-part dry mass of the BSS-H ship and booster. Run: python3 model/ship_mass.py"""
 import math
 DIA = 14.0
-PROP = 800e3
+PROP = 1000e3            # ship
+PROP_B = 3300e3          # booster
 RHO_O, RHO_H, MR = 1141.0, 70.8, 6.0
 
 
@@ -28,7 +29,7 @@ def parts(tank=9.5, reuse=1.6, tile=12.0, shell=25.0, tw=60.0):
 
 
 def booster(tank=9.5, reuse=1.25, tw=65.0, frame=.012, extra=1.0):
-    vol = 3500e3/(1+MR)*(1/RHO_H+MR/RHO_O)*1.04
+    vol = PROP_B/(1+MR)*(1/RHO_H+MR/RHO_O)*1.04
     return [
         ("Hydrogen and oxygen tanks", vol*tank*reuse),
         ("37 engines, 1.79 MN each", 66.3e6/9.81/tw),

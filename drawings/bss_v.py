@@ -3,7 +3,7 @@ import os
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import Rectangle, Polygon, Ellipse
+from matplotlib.patches import Rectangle, Polygon
 INK, STEEL, RED, VIO, GLASS, DARK, FUEL = "#1d2733", "#dfe5ea", "#c4574f", "#6d4aa8", "#9ccfd8", "#5b6570", "#f2c879"
 fig, ax = plt.subplots(figsize=(9, 10), dpi=130)
 def box(x, y, w, h, c): ax.add_patch(Rectangle((x, y), w, h, fc=c, ec=INK, lw=1.1))
@@ -23,9 +23,8 @@ box(17.1, y-.5, 21, 1, STEEL)
 box(19, y+.5, 17, 7, "#d98a84"); box(19, y-7.5, 17, 7, "#d98a84")
 box(38.1, y-3.6, 17, 7.2, STEEL); box(43, y-2, 6, 4, GLASS)
 poly([(55.1, y-3.6), (59, y-1.6), (59, y+1.6), (55.1, y+3.6)], STEEL)
-ax.add_patch(Ellipse((46, y), 4, 12.5, fill=False, ec=VIO, lw=3))
 tag(8.2, y+5, 7, 54, "wave coils"); tag(14.2, y-1.6, 11, 29.5, "reactor"); tag(16.6, y-2.6, 21, 31.5, "radiation shield")
-tag(27, y+7.5, 27, 54, "radiators"); tag(46, y+6.2, 42, 54, "radiation magnet"); tag(53, y+3.6, 56, 52, "layered\ndebris shield"); tag(46, y-2, 46, 30.5, "crew and storm shelter")
+tag(27, y+7.5, 27, 54, "radiators"); tag(53, y+3.6, 56, 52, "layered\ndebris shield"); tag(46, y-2, 46, 30.5, "crew and storm shelter")
 # aircraft, side view
 title(22, "BSS-VA aircraft", "40 t, jet-fuel generators, up to 45,000 ft, no reactor")
 y = 7

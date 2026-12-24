@@ -6,8 +6,8 @@ Free, open-source concept designs for rockets, a nuclear deep-space ship and sat
 
 | Design | What it is | Compared with SpaceX |
 |---|---|---|
-| [BSS-H](designs/launcher.md) | Reusable hydrogen/oxygen launcher | 195 t to low orbit from a 5,095 t rocket (111 t if every part comes out heavy), against a 100 t goal from about 5,300 t for Starship V3. On paper only. |
-| [BSS-N](designs/deep-space-ship.md) | Reactor-powered crew ship | At 6 km/s, 37 % of departure mass is payload, against 15 % for a methane ship |
+| [BSS-H](designs/launcher.md) | Reusable hydrogen/oxygen launcher | 193 t to low orbit from a 5,097 t rocket (96 t if every part comes out heavy), against a 100 t goal from about 5,300 t for Starship V3. On paper only. |
+| [BSS-N](designs/deep-space-ship.md) | Reactor-powered crew ship | At 6 km/s, about 31 % of departure mass is left after propulsion, against 15 % for a methane ship. Not yet a round trip |
 | [BSS-G](designs/satellites.md) | Geostationary satellite | One covers a third of Earth. Starlink has no such satellite, but its delay is far shorter |
 | [BSS-V and BSS-VA](designs/dark-matter-vectoring-engine.md) | Dark Matter Vectoring Engine spacecraft and aircraft | **Assumes the engine works, which is untested.** Mars at average distance in 177 days with no propellant |
 | [BSS-L, BSS-P, BSS-M](designs/satellites.md) | Low, polar and medium orbit satellites | Open, refuelable designs. No throughput lead over Starlink is claimed |
@@ -32,7 +32,7 @@ Starship has flown and these have not. An advantage here is a calculation, not a
     python3 model/bench_test.py  # writes the contents of RESULTS_bench-test.md
     python3 model/open_test.py   # writes the contents of RESULTS_open-test.md, needs numpy and scipy
     python3 tests/test_step_a.py # checks the bench-test controller code, needs no hardware
-    python3 model/ascent.py      # flies the launcher to orbit, needs numpy and scipy, takes 90 seconds
+    python3 model/launcher.py    # flies the launcher up and lands the booster, needs numpy and scipy, takes minutes
     python3 drawings/lineup.py   # redraws the lineup, needs matplotlib
 
 ## Before anyone builds from this

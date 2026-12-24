@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Flies each rocket to a 200 km orbit and finds the most it can carry.
+"""Flies a rocket to a 200 km orbit and finds the most it can carry. Checks itself on real rockets.
 
 Run:  python3 model/ascent.py     (needs numpy and scipy; takes about a minute)
 Flat-plane flight over a round, turning Earth from 28.5 degrees latitude, due east. Vertical
@@ -27,10 +27,13 @@ def held(dry, isp, dv):
     return dry*(math.exp(dv/isp/G0)-1)
 
 
-def bss_h(ship_dry=169e3, booster_dry=431e3, reuse=True):
-    r1 = held(booster_dry, 431, 1200) if reuse else 0
-    r2 = held(ship_dry, 360, 600) if reuse else 0
-    return dict(s1=(3500e3, booster_dry, 66.3e6, 66.3e6*438/410, 438, r1), s2=(800e3, ship_dry, 10e6, 458, r2),
+PAD = 368.0                                    # m/s, from the check in main()
+
+
+def bss_h(ship_dry=181e3, booster_dry=423e3, reuse=True, p1=3300e3, p2=1000e3, keep1=290e3):
+    r1 = keep1 if reuse else 0
+    r2 = held(ship_dry, 360, 400) if reuse else 0
+    return dict(s1=(p1, booster_dry, 66.3e6, 66.3e6*438/410, 438, r1), s2=(p2, ship_dry, 10e6, 458, r2),
                 fairing=0, dia=14.0, real=None)
 
 
@@ -102,7 +105,7 @@ def stage1(r, payload, kick, info=None):
         if s[0] < RE:
             return None
     if info is not None:
-        info.update(t1=t, h1=s[0]-RE, v1=math.hypot(s[2]-s[0]*SPIN, s[1]), q=q_max, liftoff=m0, tw=tsl/m0/G0)
+        info.update(t1=t, h1=s[0]-RE, v1=math.hypot(s[2]-s[0]*SPIN, s[1]), climb=math.degrees(math.atan2(s[1], s[2]-s[0]*SPIN)), q=q_max, liftoff=m0, tw=tsl/m0/G0)
     return s[:3], t
 
 
@@ -212,15 +215,7 @@ def main():
     pad = max(a, b)
     print(f"\nThe simulation is too kind by {a:.0f} m/s for Falcon 9 and {b:.0f} m/s for Delta IV Medium. "
           f"BSS-H is charged {pad:.0f} m/s, the larger.\n")
-    print("## BSS-H with that correction\n\n"+head, flush=True)
-    show("BSS-H, both stages reused", dict(bss_h(), pad=pad), 40e3, 260e3)
-    show("BSS-H, expended", dict(bss_h(reuse=False), pad=pad), 80e3, 330e3)
-    print("\n## With the mass estimates from model/ship_mass.py\n")
-    print("| case | ship dry t | booster dry t | payload t, both reused |\n|---|---|---|---|", flush=True)
-    for name, d, q in (("everything light", 143e3, 348e3), ("best estimate", 169e3, 431e3),
-                       ("ship heavy", 209e3, 431e3), ("everything heavy", 209e3, 554e3)):
-        pl = max_payload(dict(bss_h(ship_dry=d, booster_dry=q), pad=pad), 5e3, 330e3)[0]
-        print(f"| {name} | {d/1e3:.0f} | {q/1e3:.0f} | {pl/1e3:.0f} |", flush=True)
+    print("The flights of BSS-H itself are in RESULTS_launcher.md.")
 
 
 if __name__ == "__main__":

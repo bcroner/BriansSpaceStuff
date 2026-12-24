@@ -2,26 +2,36 @@
 
 | | Booster | Ship |
 |---|---|---|
-| Propellant (6 parts oxygen to 1 hydrogen by mass) | 3,500 t | 800 t |
-| Dry mass (estimated part by part) | 431 t | 169 t |
+| Propellant (6 parts oxygen to 1 hydrogen by mass) | 3,300 t | 1,000 t |
+| Dry mass (estimated part by part) | 423 t | 181 t |
 | Specific impulse in vacuum | 438 s | 458 s |
 | Engines | 37 of 1.79 MN | 5 of 2 MN, plus 3 for landing |
 | Diameter | 14 m | 14 m |
-| Tank length | 65 m | 15 m |
-| Recovery | Lands on a platform at sea | Returns from orbit, lands on engines |
+| Tank length | 62 m | 19 m |
+| Recovery | Glides tilted, lands on a platform at sea on 5 engines | Falls belly-first, lands on 3 engines |
 
-Liftoff mass is 5,095 t and thrust is 66.3 MN. Payload to a 200 km orbit:
+Liftoff mass is 5,097 t and thrust is 66.3 MN. Payload to a 200 km orbit:
 
 | Case | Ship dry | Booster dry | Payload, both reused |
 |---|---|---|---|
-| Everything comes out light | 143 t | 348 t | 254 t |
-| **Best estimate** | **169 t** | **431 t** | **195 t** |
-| Ship heavy | 209 t | 431 t | 147 t |
-| Everything comes out heavy | 209 t | 554 t | 111 t |
+| Everything comes out light | 152 t | 341 t | 262 t |
+| **Best estimate** | **181 t** | **423 t** | **193 t** |
+| Ship heavy | 226 t | 423 t | 142 t |
+| Everything comes out heavy | 226 t | 542 t | 96 t |
 
-With neither stage reused, the best estimate is 272 t.
+With neither stage reused, the best estimate is 263 t.
 
-The payloads come from an ascent simulation checked against Falcon 9 and Delta IV Medium ([RESULTS_ascent.md](../RESULTS_ascent.md)). The masses are in [RESULTS_ship-mass.md](../RESULTS_ship-mass.md). `RESULTS.md` still shows the simpler first estimate of 129 t, and the [benchmarks page](../BENCHMARKS.md) explains the difference.
+These come from one simulated flight, from liftoff to booster landing ([RESULTS_launcher.md](../RESULTS_launcher.md)). The ascent is checked against Falcon 9 and Delta IV Medium ([RESULTS_ascent.md](../RESULTS_ascent.md)), and the masses are in [RESULTS_ship-mass.md](../RESULTS_ship-mass.md). `RESULTS.md` still shows the simple first estimate of 129 t. The [benchmarks page](../BENCHMARKS.md) lists what changed.
+
+## Coming home
+
+**Booster.** The stages part at 88 km and 2.62 km/s. Nine engines slow the booster by about 870 m/s before thick air. It then tilts about 15 degrees and glides, which spreads the braking over a longer path. The air peaks at 120 kPa and 5.7 g, and five engines land it. This takes 177 t of propellant.
+
+The earlier design could not do this. It parted at 3.18 km/s and kept too little propellant, so the air pressure would have reached 200 to 470 kPa. Moving 200 t of propellant to the ship fixed it.
+
+**Ship.** It enters belly-first and peaks at about 1,400 °C on the hottest line and 2.9 g, if it holds a lift of 0.3 times its drag. That needs about 67 mm of light silica tile. The landing needs about 240 m/s, and 400 is held.
+
+**Tanks.** The walls are 5 to 10 mm of aluminium-lithium. The first check gives 108 t of booster tanks, inside the 113 t allowed. Putting the oxygen tank at the bottom would save about 40 t, but it moves the weight toward the tail and makes the rocket harder to steer. That is a trade to study ([RESULTS_structure.md](../RESULTS_structure.md)).
 
 ## Where it could beat Starship V3
 
@@ -31,8 +41,8 @@ The payloads come from an ascent simulation checked against Falcon 9 and Delta I
 
 ## Design choices that made the difference
 
-1. **The booster lands at sea.** In the simple estimate, flying back to the pad costs 30 t. The cost is a slower turnaround.
-2. **The booster is large and the ship small.** Every tonne saved on the ship is a tonne of payload.
+1. **The booster lands at sea.** Flying it back to the pad would take much more propellant. The cost is a slower turnaround.
+2. **The split is a compromise.** A bigger booster lifts more, but it parts faster and is harder to bring home. At 3,300 and 1,000 t the booster survives and little payload is lost.
 3. **The body is 14 m wide.** Hydrogen fills about 73 % of the tank volume. At 14 m the rocket stands about 121 m tall, near Starship's 124 m.
 
 ## What could sink it
@@ -44,6 +54,6 @@ The payloads come from an ascent simulation checked against Falcon 9 and Delta I
 
 ## Next work
 
-1. Re-entry and landing simulation. The ascent is done.
-2. Heat shield choice and booster entry heating. The booster leaves the ship at about 3.2 km/s, faster than Falcon 9 does.
-3. Structural check of the tanks and thrust frame, the largest masses.
+1. Thrust frame strength, the second heaviest part of the booster and still unchecked.
+2. Steering: whether the engines can hold the rocket straight, with either tank order.
+3. Engine cycle: how to reach 27 MPa with hydrogen.

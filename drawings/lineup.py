@@ -13,16 +13,16 @@ def tag(x, y, tx, ty, s): ax.annotate(s, (x, y), (tx, ty), fontsize=9.5, color=I
 x, w = 0, 14
 for i in range(5): poly([(x+1+i*2.6, 0), (x+2.6+i*2.6, 0), (x+2.2+i*2.6, 2.6), (x+1.4+i*2.6, 2.6)], "#8a949e")
 box(x, 2.6, w, 5, STEEL)
-box(x, 7.6, w, 47.5, LH2); box(x, 55.1, w, 17.5, LOX)
-box(x, 72.6, w, 6, STEEL)
+box(x, 7.6, w, 45, LH2); box(x, 52.6, w, 17, LOX)
+box(x, 69.6, w, 6, STEEL)
 for s in (-1, 1):
     a = x if s < 0 else x+w
-    box(a if s > 0 else a-3, 74, 3, 1.6, "#8a949e")
-box(x, 78.6, w, 3, STEEL); box(x, 81.6, w, 11.3, LH2); box(x, 92.9, w, 4.7, LOX)
+    box(a if s > 0 else a-3, 71, 3, 1.6, "#8a949e")
+box(x, 75.6, w, 3, STEEL); box(x, 78.6, w, 13.7, LH2); box(x, 92.3, w, 5.3, LOX)
 poly([(x, 97.6), (x+w, 97.6), (x+w, 108), (x+w-2, 115), (x+w/2, 121), (x+2, 115), (x, 108)], STEEL)
 ax.text(x+w/2, 104, "payload", ha="center", fontsize=9, color=INK)
 tag(w, 30, 20, 30, "hydrogen tank"); tag(w, 61, 20, 61, "oxygen tank")
-tag(w, 5, 20, 7, "37 engines"); tag(w+3, 74.8, 20, 75, "grid fins"); tag(w, 87, 20, 87, "ship: hydrogen"); tag(w, 95, 20, 95, "ship: oxygen")
+tag(w, 5, 20, 7, "37 engines"); tag(w+3, 71.8, 20, 72, "grid fins"); tag(w, 87, 20, 87, "ship: hydrogen"); tag(w, 95, 20, 95, "ship: oxygen")
 ax.text(w/2, -5, "BSS-H launcher", ha="center", weight="bold", fontsize=12, color=INK)
 ax.text(w/2, -9, "about 121 m tall, 14 m wide", ha="center", fontsize=9.5, color=INK)
 # --- BSS-N, vertical
