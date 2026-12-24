@@ -31,4 +31,4 @@
 | **Total** | **1154** |
 
 - 867 Mbit/s per kg; Starlink V3 at 1 Tbit/s and about 1,500 kg is 667
-- BSS-H at 190 t, with a tenth of the payload spent on racks: 148 satellites by mass, 148 Tbit/s a launch
+- BSS-H at 193 t, with a tenth of the payload spent on racks: 150 satellites by mass, 150 Tbit/s a launch

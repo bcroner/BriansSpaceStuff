@@ -31,7 +31,17 @@ The earlier design could not do this. It parted at 3.18 km/s and kept too little
 
 **Ship.** It enters belly-first and peaks at about 1,400 °C on the hottest line and 2.9 g, if it holds a lift of 0.3 times its drag. That needs about 67 mm of light silica tile. The landing needs about 240 m/s, and 400 is held.
 
-**Tanks.** The walls are 5 to 10 mm of aluminium-lithium. The first check gives 108 t of booster tanks, inside the 113 t allowed. Putting the oxygen tank at the bottom would save about 40 t, but it moves the weight toward the tail and makes the rocket harder to steer. That is a trade to study ([RESULTS_structure.md](../RESULTS_structure.md)).
+## Strength and steering
+
+| Check | Result | Limit |
+|---|---|---|
+| Booster tanks | 108 t | 113 t allowed in the mass estimate |
+| Thrust frame, mounts and pipes | 71 t | 81 t allowed |
+| Engine tilt to hold straight in a 75 m/s side gust | 1.6 degrees, using 19 of 37 engines | Large engines usually swivel 6 to 10 degrees |
+
+**The oxygen tank stays on top.** Putting it at the bottom would save about 40 t of tank, but the engines would then have to tilt 4.0 degrees in the same gust, which uses up most of the reserve.
+
+These are hand calculations. Propellant sloshing, vibration and a failed engine are not covered ([RESULTS_structure.md](../RESULTS_structure.md), [RESULTS_booster-frame.md](../RESULTS_booster-frame.md)).
 
 ## Where it could beat Starship V3
 
@@ -54,6 +64,6 @@ The earlier design could not do this. It parted at 3.18 km/s and kept too little
 
 ## Next work
 
-1. Thrust frame strength, the second heaviest part of the booster and still unchecked.
-2. Steering: whether the engines can hold the rocket straight, with either tank order.
-3. Engine cycle: how to reach 27 MPa with hydrogen.
+1. Engine cycle: how to reach 27 MPa with hydrogen.
+2. Losing an engine at liftoff and on the way up.
+3. Propellant sloshing.
