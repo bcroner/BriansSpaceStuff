@@ -2,6 +2,10 @@
 
 Each landing is one BSS-H launch with a [BSS-M1 lander](launcher.md#moon-cargo-lander-bss-m1), which puts down 29 t. The base houses four people near the Moon's south pole.
 
+![Side view of the Moon base](../drawings/moon-base.png)
+
+Drawn to one scale, but with the distances between things shortened. Only the lander's tanks are sized from the numbers; the rest are plausible shapes.
+
 | Landing | Brings | Mass, with 15 % allowance |
 |---|---|---|
 | 1. Power and roads | 40 kW reactor, 20 kW of solar, digger, rovers, landing pad | 25.0 t |
@@ -22,6 +26,10 @@ The first three land and are checked before anyone goes. Crews travel on other r
 | Fills one lander's tanks | every 25 months |
 
 So the first plant easily covers breathing air, but it is far too small to fuel regular flights. That would take about ten times the power.
+
+## Soil over the home
+
+The home needs cover against radiation and small meteoroids. The digger piles about 2 m of soil over it, roughly 400 t. How well 2 m protects the crew has not been worked out here.
 
 ## What could sink it
 

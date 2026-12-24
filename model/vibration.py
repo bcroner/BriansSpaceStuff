@@ -42,7 +42,7 @@ def noise(P):
     P(f"- inside the bay, about {at-10-15:.0f} dB. Satellites are commonly tested to around 140\n")
 
 
-def coupled(order, damp, beat):
+def coupled(order, damp, beat, tank="oxygen"):
     """Sway, tilt and sloshing together. Returns the least damped motion as a share of critical."""
     m, cg, cp, _, n = straight(order)
     ga = 70e6/m
@@ -50,6 +50,9 @@ def coupled(order, damp, beat):
     f, share = wave(17*left, ga)
     ms = 2829e3*left*share
     ls = (5+45+17*left*.8 if order == "oxygen on top" else 5+17*left*.8)-cg
+    if tank == "hydrogen":                      # lighter liquid in the tall lower tank
+        f, share = wave(45*left, ga)
+        ms, ls = 471e3*left*share, 5+45*left-R*.8-cg
     M, J = m-ms, m*121**2/14
     T, Tc = m*ga, 19*1.9e6
     aero = n*(cp-cg)/a*.6
