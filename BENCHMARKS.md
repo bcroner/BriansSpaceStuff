@@ -30,6 +30,9 @@ BSS-V is left out because its engine has no supporting evidence yet.
 | 24 Dec 2026 | Engine failures, `model/engine_out.py` | Loads up to 160 t keep both landings after losing one booster and one ship engine |
 | 24 Dec 2026 | Landers, `model/mars_lander.py` | Whole Mars mission in 8 to 11 launches |
 | 24 Dec 2026 | Cold storage, `model/cold_storage.py` | No hydrogen lost with 16 kW a module |
+| 24 Dec 2026 | Sloshing, `model/sloshing.py` | 14 t of baffles, inside the 18 t set aside |
+| 24 Dec 2026 | Booster heating, `model/booster_heating.py` | No tiles needed. Titanium fins ruled out |
+| 24 Dec 2026 | Launch pad, `model/launch_pad.py` | 45 GWh to make the hydrogen for one launch |
 | 23 Dec 2026 | Broadband satellite sized, `model/broadband.py` | BSS-L reaches 1 Tbit/s at about 1,150 kg |
 
 **Why the launcher figure rose.** The first estimate charged BSS-H the same total climb losses as Delta IV Medium. That rocket has a very weak upper stage, so it loses far more to gravity than BSS-H would. The simulation flies each rocket with its own thrust. It overshoots both check rockets by about 10 %, so BSS-H pays a 368 m/s penalty, which is the larger of the two errors.

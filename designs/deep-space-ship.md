@@ -48,6 +48,8 @@ The numbers come from `model/nuclear_ship.py`, with output in [RESULTS_nuclear-s
 
 ## Mars and back
 
+![BSS-N Mars ship and its landers](../drawings/mars-ship.png)
+
 The crew ship has three reactors and a cabin. Hydrogen comes in standard modules that are dropped when empty. Six people go, and they land on Earth in a capsule.
 
 | | |

@@ -41,7 +41,32 @@ The earlier design could not do this. It parted at 3.18 km/s and kept too little
 
 **The oxygen tank stays on top.** Putting it at the bottom would save about 40 t of tank, but the engines would then have to tilt 4.0 degrees in the same gust, which uses up most of the reserve.
 
-These are hand calculations. Propellant sloshing, vibration and a failed engine are not covered ([RESULTS_structure.md](../RESULTS_structure.md), [RESULTS_booster-frame.md](../RESULTS_booster-frame.md)).
+**Sloshing.** Up to 530 t of oxygen can swing sideways about once every three seconds. Ring baffles calm it: one every 1.5 m in the oxygen tank and every 2 m in the hydrogen tank, 14 t in all. The tank check sets aside 18 t for baffles, joints and supports, so this is tight ([RESULTS_sloshing.md](../RESULTS_sloshing.md)).
+
+These are hand calculations. Vibration, and how sloshing and steering act on each other, are not covered ([RESULTS_structure.md](../RESULTS_structure.md), [RESULTS_booster-frame.md](../RESULTS_booster-frame.md)).
+
+## Heat on the way down
+
+| Booster part | Material | Hottest | Limit |
+|---|---|---|---|
+| Tail shield | Stainless steel | 230 °C | 830 °C |
+| Engine nozzle rims | Nickel alloy | 510 °C | 980 °C |
+| Grid fin edges | Stainless steel | 650 °C | 830 °C |
+| Tank sides | Bare aluminium | 100 °C | 150 °C |
+
+Titanium fins would reach about 850 °C, past their limit, so the fins are steel or nickel alloy. No tiles are needed on the booster. The fin edges take the most heat, and the estimate there is rough ([RESULTS_booster-heating.md](../RESULTS_booster-heating.md)).
+
+## Launch pad
+
+| | |
+|---|---|
+| Propellant on board | 614 t of hydrogen (8,700 m3) and 3,686 t of oxygen (3,200 m3) |
+| Time to fill | About 5 hours at the rate NASA's Moon rocket pad uses, 3 hours at twice that |
+| Hydrogen storage | Two to three spheres of NASA's largest size |
+| Hydrogen for each launch, with losses | about 700 t |
+| Electricity to make it from water | 45 GWh, which also gives more oxygen than needed |
+
+One launch a week needs about 265 MW running all the time, roughly a quarter of a large nuclear power reactor. This is the real price of using hydrogen ([RESULTS_launch-pad.md](../RESULTS_launch-pad.md)).
 
 ## Booster engine
 
@@ -82,6 +107,6 @@ With a full 191 t load, any of these still reaches orbit by using up the landing
 
 ## Next work
 
-1. Propellant sloshing.
-2. Heating on the booster's tail and grid fins.
-3. Fuelling: 471 t of liquid hydrogen on the booster alone, and how long that takes.
+1. Cost of each launch.
+2. Vibration, and how steering and sloshing act on each other.
+3. The ship's return with a full or damaged load.
