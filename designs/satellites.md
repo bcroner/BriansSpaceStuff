@@ -17,6 +17,8 @@ Round trip means ground to satellite to ground and back again, at the speed of l
 - **Service port:** a standard refuelling and docking fixture, so it need not be retired when propellant runs out.
 - **Best for:** broadcast, backup links, ships, aircraft and remote regions.
 
+**Mass and power.** The parts add up to 5,087 kg with a 15 % allowance, inside the 6,000 kg planned. The heaviest are the 300 radio amplifiers, 960 kg. It needs a 42 kW solar array, 118 m2, and must shed 17 kW of heat ([RESULTS_geo-satellite.md](../RESULTS_geo-satellite.md)).
+
 Three of these reach everywhere except the polar regions. The delay is about half a second, so Starlink stays better for calls and games.
 
 ## BSS-L: low-orbit broadband

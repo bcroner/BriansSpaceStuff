@@ -6,7 +6,7 @@ Free, open-source concept designs for rockets, a nuclear deep-space ship and sat
 
 | Design | What it is | Compared with SpaceX |
 |---|---|---|
-| [BSS-H](designs/launcher.md) | Reusable hydrogen/oxygen launcher | 191 t to low orbit from a 5,095 t rocket (93 t if every part comes out heavy), against a 100 t goal from about 5,300 t for Starship V3. On paper only. |
+| [BSS-H](designs/launcher.md) | Reusable hydrogen/oxygen launcher | 191 t to low orbit from a 5,095 t rocket (93 t if every part comes out heavy), against a 100 t goal from about 5,300 t for Starship V3. On paper only, and at a higher cost per kilogram: about $136 against $101 |
 | [BSS-N](designs/deep-space-ship.md) | Reactor-powered crew ship | At 6 km/s, about 31 % of departure mass is left after propulsion, against 15 % for a methane ship. A full Mars mission with landers takes 8 to 11 launches |
 | [BSS-G](designs/satellites.md) | Geostationary satellite | One covers a third of Earth. Starlink has no such satellite, but its delay is far shorter |
 | [BSS-V and BSS-VA](designs/dark-matter-vectoring-engine.md) | Dark Matter Vectoring Engine spacecraft and aircraft | **Assumes the engine works, which is untested.** Mars at average distance in 177 days with no propellant |
@@ -14,7 +14,7 @@ Free, open-source concept designs for rockets, a nuclear deep-space ship and sat
 
 All comparisons are kept on the [benchmarks page](BENCHMARKS.md).
 
-Starship has flown and these have not. An advantage here is a calculation, not a result.
+Starship has flown, and both its stages have been caught. These designs have not flown. An advantage here is a calculation, not a result.
 
 ## How the original ideas map to the designs
 

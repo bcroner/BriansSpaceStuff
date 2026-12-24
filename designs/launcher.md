@@ -31,6 +31,8 @@ The earlier design could not do this. It parted at 3.18 km/s and kept too little
 
 **Ship.** It enters belly-first and peaks at about 1,400 °C on the hottest line and 2.9 g, if it holds a lift of 0.3 times its drag. That needs about 67 mm of light silica tile. The landing needs about 240 m/s, and 400 is held.
 
+**Coming home loaded.** The ship can bring back about 50 t with the 22 t of landing propellant it carries. For 100 t it needs 35 t of propellant and slightly thicker tiles. It cannot land with a full 191 t, because three engines are too weak. If a full load cannot be released, a fourth landing engine or a way to drop the cargo is needed ([RESULTS_loaded-return.md](../RESULTS_loaded-return.md)).
+
 ## Strength and steering
 
 | Check | Result | Limit |
@@ -86,6 +88,24 @@ It is a full-flow engine. Nearly all the hydrogen drives one turbine and nearly 
 
 With a full 191 t load, any of these still reaches orbit by using up the landing propellant, which loses the booster and ship. **Loads of 160 t or less keep both landings** in every case here. Crewed flights should use that limit ([RESULTS_engine-out.md](../RESULTS_engine-out.md)).
 
+## Cost
+
+**BSS-H carries more than Starship but costs more for each kilogram.**
+
+| Flights by each rocket | BSS-H | Methane booster, hydrogen ship | Starship V3 |
+|---|---|---|---|
+| 10 | $253 a kg | $227 | $173 |
+| 50 | $136 a kg | $125 | $101 |
+| 100 | $121 a kg | $112 | $92 |
+
+Three things cause it: about $6 million of hydrogen a launch, a rocket that may cost three times as much to build, and recovery at sea.
+
+At 50 flights each, no single fix closes the gap. All three together would bring BSS-H to about $73 a kg: hydrogen at $4 a kg, a rocket at half the price, and recovery as cheap as Starship's.
+
+**A methane booster under the same hydrogen ship** costs about 8 % less a kilogram than BSS-H and uses under a quarter of the hydrogen. It carries 143 t instead of 191 t. It is kept as an option, not the design.
+
+**What the numbers rest on.** Hydrogen at $8.78 a kg is NASA's [November 2025 contract](https://www.globalhydrogenreview.com/hydrogen/25112025/nasa-awards-liquid-hydrogen-supply-contracts/), $147.2 million for 16,760 t. Starship's $90 million build cost is [an outside model](https://www.thepricer.org/how-much-does-spacex-starship-cost/), since SpaceX does not publish one. The BSS-H build cost of $280 million is our guess, and could easily be off by half. Development cost is left out for all three ([RESULTS_cost.md](../RESULTS_cost.md)).
+
 ## Where it could beat Starship V3
 
 - **Payload:** 3.7 % of liftoff mass, against about 1.9 % (100 t of about 5,300 t).
@@ -107,6 +127,6 @@ With a full 191 t load, any of these still reaches orbit by using up the landing
 
 ## Next work
 
-1. Cost of each launch.
+1. Cutting cost: catching the booster at the pad instead of at sea, and cheaper tanks.
 2. Vibration, and how steering and sloshing act on each other.
-3. The ship's return with a full or damaged load.
+3. A safe way down with a full load aboard.
