@@ -4,12 +4,12 @@ Each row is updated when a design milestone changes it. Everything about our des
 
 | Benchmark | Ours | SpaceX | Who leads on paper | Main weakness |
 |---|---|---|---|---|
-| Payload to low orbit, both stages reused | BSS-H: 193 t (96 to 262 t) | Starship V3: over 100 t (goal) | BSS-H | Mass is estimated, not designed. The heavy case loses |
-| Payload per tonne at liftoff | 3.8 % | about 1.9 % | BSS-H | Same |
+| Payload to low orbit, both stages reused | BSS-H: 191 t (93 to 258 t) | Starship V3: over 100 t (goal) | BSS-H | Mass is estimated, not designed. The heavy case loses |
+| Payload per tonne at liftoff | 3.7 % | about 1.9 % | BSS-H | Same |
 | Payload share, 6 km/s deep-space burn | BSS-N: 31 % | methane ship: 15 % | BSS-N | No nuclear thermal engine has flown. The methane figure uses simpler, kinder assumptions |
-| Mass in Earth orbit for a crew Mars round trip, no lander | BSS-N: 404 to 480 t | methane ship, our estimate: 791 to 1,140 t | BSS-N | Hydrogen must stay cold for 2.5 years |
+| Mass in Earth orbit for a crew Mars round trip, no lander | BSS-N: 404 to 480 t | methane ship, our estimate: 791 to 1,140 t | BSS-N | Needs hydrogen coolers that have not flown |
 | Low-orbit satellite downlink | BSS-L: 1 Tbit/s | Starlink V3: 1 Tbit/s, 10 announced | SpaceX | Theirs is flying |
-| Broadband added per launch | BSS-L on BSS-H: 150 Tbit/s (74 if heavy) | Starlink V3 on Starship: 60 Tbit/s planned | BSS-L | Both the rocket and the satellite are paper designs |
+| Broadband added per launch | BSS-L on BSS-H: 148 Tbit/s (72 if heavy) | Starlink V3 on Starship: 60 Tbit/s planned | BSS-L | Both the rocket and the satellite are paper designs |
 
 BSS-V is left out because its engine has no supporting evidence yet.
 
@@ -26,6 +26,10 @@ BSS-V is left out because its engine has no supporting evidence yet.
 | 24 Dec 2026 | Mars round trip, `model/mars_trip.py` | BSS-N can go and return in 4 to 6 launches |
 | 24 Dec 2026 | Thrust frame and steering, `model/booster_frame.py` | 71 t against 81 t allowed. 1.6 degrees of engine tilt in a strong gust |
 | 24 Dec 2026 | Satellite packing, `model/packing.py` | 150 BSS-L fit in one launch |
+| 24 Dec 2026 | Engine power balance, `model/engine_cycle.py` | 27 MPa does not work. Engine cut to 22 MPa, BSS-H 193 to 191 t |
+| 24 Dec 2026 | Engine failures, `model/engine_out.py` | Loads up to 160 t keep both landings after losing one booster and one ship engine |
+| 24 Dec 2026 | Landers, `model/mars_lander.py` | Whole Mars mission in 8 to 11 launches |
+| 24 Dec 2026 | Cold storage, `model/cold_storage.py` | No hydrogen lost with 16 kW a module |
 | 23 Dec 2026 | Broadband satellite sized, `model/broadband.py` | BSS-L reaches 1 Tbit/s at about 1,150 kg |
 
 **Why the launcher figure rose.** The first estimate charged BSS-H the same total climb losses as Delta IV Medium. That rocket has a very weak upper stage, so it loses far more to gravity than BSS-H would. The simulation flies each rocket with its own thrust. It overshoots both check rockets by about 10 %, so BSS-H pays a 368 m/s penalty, which is the larger of the two errors.

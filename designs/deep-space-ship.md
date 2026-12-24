@@ -64,9 +64,31 @@ The crew ship has three reactors and a cabin. Hydrogen comes in standard modules
 
 The trip takes 200 to 210 days each way, with 480 to 540 days at Mars. A methane ship doing the same trip without a magnet would need 791 to 1,140 t in Earth orbit, about twice as much.
 
-**Not included yet:** the lander and surface base, which would go ahead on their own ship. Hydrogen must stay cold for more than two and a half years. The engines burn for up to 153 minutes in total, longer than any such reactor has run.
+The engines burn for up to 153 minutes in total, longer than any such reactor has run.
 
 The numbers come from `model/mars_trip.py`, with output in [RESULTS_mars-trip.md](../RESULTS_mars-trip.md).
+
+### Landers and the whole mission
+
+Two landers go ahead one window early, each pushed by one reactor. The crew leaves Earth only after both report they are working.
+
+| Lander | Lands | Whole lander |
+|---|---|---|
+| Ascent craft, with its oxygen brought from Earth | 47 t | 101 t |
+| Surface base for 540 days | 35 t | 73 t |
+
+Each uses a 12 m heat shield, then engines from about 11 km up. That is roughly 50 times the heaviest landing so far on Mars, a rover of about 1 t.
+
+| Whole mission | BSS-H launches |
+|---|---|
+| Without the magnet | 8 to 10 |
+| With the 38 t magnet | 10 or 11 |
+
+Making oxygen from Mars air would cut the ascent craft's landed mass from 47 t to about 27 t. It is left out because the crew's ride home should not depend on it at first. The numbers come from `model/mars_lander.py`, with output in [RESULTS_mars-lander.md](../RESULTS_mars-lander.md).
+
+### Keeping hydrogen cold
+
+With foil alone, a module would lose about 100 kg a day, nearly 100 t over the trip. Coolers can stop the loss completely, using 16 kW and 2.9 t for each module. The ship has two modules to cool after leaving Earth, and its 50 kW supply covers that. A cooler this strong at hydrogen temperature has not flown ([RESULTS_cold-storage.md](../RESULTS_cold-storage.md)).
 
 ## Fuel: mostly uranium-238
 

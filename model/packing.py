@@ -27,13 +27,13 @@ def main():
     thick = body+wings+.05
     mass = 1154
     P(f"- folded satellite: {side} m square, {thick:.2f} m thick with its solar array\n")
-    P("| usable bay | layers | in each layer | fit by space | fit by weight, 193 t less 10 % for racks | carried |\n|---|---|---|---|---|---|")
+    P("| usable bay | layers | in each layer | fit by space | fit by weight, 191 t less 10 % for racks | carried |\n|---|---|---|---|---|---|")
     for dia, h in ((13.0, 17.0), (12.0, 14.0), (11.0, 11.0)):
         n, k = per_layer(side, dia), int(h/thick)
-        w = int(193e3*.9/mass)
+        w = int(191e3*.9/mass)
         P(f"| {dia:.0f} m wide, {h:.0f} m tall | {k} | {n} | {n*k} | {w} | {min(n*k, w)} |")
-    w = int(96e3*.9/mass)
-    P(f"\n- if every rocket part comes out heavy (96 t): {w} satellites, {w} Tbit/s a launch")
+    w = int(93e3*.9/mass)
+    P(f"\n- if every rocket part comes out heavy (93 t): {w} satellites, {w} Tbit/s a launch")
 
 
 if __name__ == "__main__":

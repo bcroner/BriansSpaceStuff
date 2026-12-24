@@ -28,12 +28,13 @@ def held(dry, isp, dv):
 
 
 PAD = 368.0                                    # m/s, from the check in main()
+VAC, SEA = 434.0, 405.0                        # booster engine at 22 MPa, area ratio 28, from sizing.nozzle
 
 
 def bss_h(ship_dry=181e3, booster_dry=423e3, reuse=True, p1=3300e3, p2=1000e3, keep1=290e3):
     r1 = keep1 if reuse else 0
     r2 = held(ship_dry, 360, 400) if reuse else 0
-    return dict(s1=(p1, booster_dry, 66.3e6, 66.3e6*438/410, 438, r1), s2=(p2, ship_dry, 10e6, 458, r2),
+    return dict(s1=(p1, booster_dry, 66.3e6, 66.3e6*VAC/SEA, VAC, r1), s2=(p2, ship_dry, 10e6, 458, r2),
                 fairing=0, dia=14.0, real=None)
 
 

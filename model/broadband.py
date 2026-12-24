@@ -67,7 +67,7 @@ def main():
     P(f"| Allowance, 15 % | {.15*tot:.0f} |\n| **Total** | **{1.15*tot:.0f}** |\n")
     m = 1.15*tot
     P(f"- {1e6/m:.0f} Mbit/s per kg; Starlink V3 at 1 Tbit/s and about 1,500 kg is {1e6/1500:.0f}")
-    for name, cap, vol in (("BSS-H at 193 t", 193e3, 0),):
+    for name, cap, vol in (("BSS-H at 191 t", 191e3, 0),):
         k = int(cap*.9/m)
         P(f"- {name}, with a tenth of the payload spent on racks: {k} satellites by mass, {k} Tbit/s a launch")
 

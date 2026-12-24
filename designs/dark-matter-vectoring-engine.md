@@ -58,7 +58,7 @@ Low frequency is safer than microwaves for heating the body, but strong fields a
 | Structure and debris shield | 15 t |
 | Radiation magnet | None. One would weigh about 38 t, so the crew uses a water shelter inside the payload |
 | Payload with crew quarters | 40 t |
-| Total | 110 t, within BSS-H's estimated 193 t |
+| Total | 110 t, within BSS-H's estimated 191 t |
 | Starting thrust | 15 kN |
 
 BSS-H carries it to orbit with the reactor off. The reactor starts for the first time in a high orbit.

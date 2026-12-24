@@ -6,8 +6,8 @@ Free, open-source concept designs for rockets, a nuclear deep-space ship and sat
 
 | Design | What it is | Compared with SpaceX |
 |---|---|---|
-| [BSS-H](designs/launcher.md) | Reusable hydrogen/oxygen launcher | 193 t to low orbit from a 5,097 t rocket (96 t if every part comes out heavy), against a 100 t goal from about 5,300 t for Starship V3. On paper only. |
-| [BSS-N](designs/deep-space-ship.md) | Reactor-powered crew ship | At 6 km/s, about 31 % of departure mass is left after propulsion, against 15 % for a methane ship. A Mars round trip takes 4 to 6 launches |
+| [BSS-H](designs/launcher.md) | Reusable hydrogen/oxygen launcher | 191 t to low orbit from a 5,095 t rocket (93 t if every part comes out heavy), against a 100 t goal from about 5,300 t for Starship V3. On paper only. |
+| [BSS-N](designs/deep-space-ship.md) | Reactor-powered crew ship | At 6 km/s, about 31 % of departure mass is left after propulsion, against 15 % for a methane ship. A full Mars mission with landers takes 8 to 11 launches |
 | [BSS-G](designs/satellites.md) | Geostationary satellite | One covers a third of Earth. Starlink has no such satellite, but its delay is far shorter |
 | [BSS-V and BSS-VA](designs/dark-matter-vectoring-engine.md) | Dark Matter Vectoring Engine spacecraft and aircraft | **Assumes the engine works, which is untested.** Mars at average distance in 177 days with no propellant |
 | [BSS-L, BSS-P, BSS-M](designs/satellites.md) | Low, polar and medium orbit satellites | Open, refuelable designs. No throughput lead over Starlink is claimed |
