@@ -45,7 +45,13 @@ The earlier design could not do this. It parted at 3.18 km/s and kept too little
 
 **Sloshing.** Up to 530 t of oxygen can swing sideways about once every three seconds. Ring baffles calm it: one every 1.5 m in the oxygen tank and every 2 m in the hydrogen tank, 14 t in all. The tank check sets aside 18 t for baffles, joints and supports, so this is tight ([RESULTS_sloshing.md](../RESULTS_sloshing.md)).
 
-These are hand calculations. Vibration, and how sloshing and steering act on each other, are not covered ([RESULTS_structure.md](../RESULTS_structure.md), [RESULTS_booster-frame.md](../RESULTS_booster-frame.md)).
+**Sloshing and steering together.** With the oxygen on top, sloshing barely dies away on its own once steering is added. The baffles are what keep it calm, so they are not optional: damping goes from 0.1 % to 1.5 % of critical. Baffles twice as good would give 3 % and are worth a closer look. An oxygen tank at the bottom would be calmer, at 4 to 8 %, but needs more engine tilt.
+
+**Lengthwise shaking.** The oxygen pipes surge at 8.1 Hz, and the rocket's own lengthwise beat rises from 6.8 to 10.1 Hz as it empties. They would match partway up, which can grow until it destroys a rocket. The fix is an old one: a 150 litre gas cushion at the foot of each of the four oxygen pipes. **It is now part of the design.**
+
+**Noise.** About 160 dB at the payload bay at liftoff, or about 150 dB with a water deluge and 135 dB inside. Satellites are commonly tested to around 140 dB ([RESULTS_vibration.md](../RESULTS_vibration.md)).
+
+These are hand calculations and simple models ([RESULTS_structure.md](../RESULTS_structure.md), [RESULTS_booster-frame.md](../RESULTS_booster-frame.md)).
 
 ## Heat on the way down
 
@@ -185,6 +191,6 @@ The blast is estimated with the [US launch-site safety rule](https://www.govinfo
 
 ## Next work
 
-1. Vibration, and how steering and sloshing act on each other.
-2. Early-warning sensors: how many failures give two seconds of notice.
-3. What to put on the Moon with 29 t.
+1. Early-warning sensors: how many failures give two seconds of notice.
+2. Better baffles, for 3 % damping.
+3. Bending of the whole rocket in flight.
