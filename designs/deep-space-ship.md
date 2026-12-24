@@ -72,6 +72,8 @@ The numbers come from `model/mars_trip.py`, with output in [RESULTS_mars-trip.md
 
 ### Landers and the whole mission
 
+The crew does not ride on BSS-H. They go up on a smaller rocket with a proven escape system, which adds one launch to the counts below.
+
 Two landers go ahead one window early, each pushed by one reactor. The crew leaves Earth only after both report they are working.
 
 | Lander | Lands | Whole lander |

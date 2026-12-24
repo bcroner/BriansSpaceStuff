@@ -7,7 +7,7 @@ Each row is updated when a design milestone changes it. Everything about our des
 | Payload to low orbit, both stages reused | BSS-H: 184 t (84 to 251 t) | Starship V3: over 100 t (goal) | BSS-H | Mass is estimated, not designed. The heavy case loses |
 | Payload per tonne at liftoff | 3.6 % | about 1.9 % | BSS-H | Same |
 | Cost to low orbit, 50 flights a rocket | BSS-H: $142 a kg | Starship V3: $101 a kg, same formula | **SpaceX** | Hydrogen, build cost and sea recovery |
-| Landed on the Moon from one launch, no refuelling | BSS-H: 35 t (15 if heavy) | Starship V3 with the same kind of stage: 18 t | BSS-H | Starship plans to refuel, and would then land far more |
+| Landed on the Moon from one launch, no refuelling | BSS-H: 29 t (11 if heavy) | Starship V3 with the same stages: 14 t | BSS-H | Starship plans to refuel, and would then land far more |
 | Proven in flight | Nothing yet | Both stages caught, 24 Starlink V3 delivered (21 and 22 Dec 2026) | **SpaceX** | |
 | Payload share, 6 km/s deep-space burn | BSS-N: 31 % | methane ship: 15 % | BSS-N | No nuclear thermal engine has flown. The methane figure uses simpler, kinder assumptions |
 | Mass in Earth orbit for a crew Mars round trip, no lander | BSS-N: 404 to 480 t | methane ship, our estimate: 791 to 1,140 t | BSS-N | Needs hydrogen coolers that have not flown |
@@ -44,6 +44,8 @@ BSS-V is left out because its engine has no supporting evidence yet.
 | 24 Dec 2026 | Cost paths, `model/cost_down.py` | Cheaper than Starship in 12 % of cases |
 | 24 Dec 2026 | Beyond low orbit, `model/beyond_orbit.py` | 35 t landed on the Moon in one launch |
 | 24 Dec 2026 | Crew escape, `model/crew_escape.py` | Capsule outruns the fireball. Blast wave not checked |
+| 24 Dec 2026 | Blast check, `model/crew_blast.py` | Capsule needs about 2 s of warning. BSS-H is cargo only for now |
+| 24 Dec 2026 | Moon lander, `model/moon_lander.py` | 29 t landed, not 35 t |
 | 23 Dec 2026 | Broadband satellite sized, `model/broadband.py` | BSS-L reaches 1 Tbit/s at about 1,150 kg |
 
 **Why the launcher figure rose.** The first estimate charged BSS-H the same total climb losses as Delta IV Medium. That rocket has a very weak upper stage, so it loses far more to gravity than BSS-H would. The simulation flies each rocket with its own thrust. It overshoots both check rockets by about 10 %, so BSS-H pays a 368 m/s penalty, which is the larger of the two errors.

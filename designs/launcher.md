@@ -31,7 +31,7 @@ The earlier design could not do this. It parted at 3.18 km/s and kept too little
 
 **Ship.** It enters belly-first and peaks at about 1,400 °C on the hottest line and 2.9 g, if it holds a lift of 0.3 times its drag. That needs about 67 mm of light silica tile, or 72 mm for a full load. The landing needs about 240 m/s, and 400 is held.
 
-**Coming home loaded.** The ship can launch with, and land with, up to about 165 t, if enough propellant is set aside before launch: 34 t for 150 t of cargo. The first design had three landing engines and could manage only about 50 t. Five engines fixed that for 7 t of payload. **Crewed flights and loads that must come back stay at 150 t or less**, which also covers the engine failures below. A full 184 t load must be released in orbit ([RESULTS_loaded-return.md](../RESULTS_loaded-return.md)).
+**Coming home loaded.** The ship can launch with, and land with, up to about 165 t, if enough propellant is set aside before launch: 34 t for 150 t of cargo. The first design had three landing engines and could manage only about 50 t. Five engines fixed that for 7 t of payload. **Loads that must come back stay at 150 t or less**, which also covers the engine failures below. A full 184 t load must be released in orbit ([RESULTS_loaded-return.md](../RESULTS_loaded-return.md)).
 
 ## Strength and steering
 
@@ -130,23 +130,39 @@ A hydrogen/oxygen stage rides in the bay and does the rest. Starship is given th
 | One launch sends | BSS-H | BSS-H, heavy case | Starship V3 |
 |---|---|---|---|
 | Toward the Moon | 79 t | 35 t | 42 t |
-| Landed on the Moon | 35 t | 15 t | 18 t |
+| Landed on the Moon, with the lander designed below | 29 t | 11 t | 14 t |
 | Geostationary orbit | 59 t | 26 t | 31 t |
 | Toward Mars | 69 t | 31 t | 37 t |
 
 SpaceX plans to refuel Starship in orbit, which would let it send far more than this, using several tanker flights. That has not been done yet. If every BSS-H part comes out heavy, this lead disappears ([RESULTS_beyond-orbit.md](../RESULTS_beyond-orbit.md)).
 
-## Crew escape
+### Moon cargo lander, BSS-M1
 
-Six people ride in a 16 t capsule on the nose. It has its own solid motors, heat shield and parachutes, so it can also bring them home if the ship cannot land.
+| | |
+|---|---|
+| Arrives at the Moon | 79 t |
+| Propellant | 40 t of hydrogen and oxygen |
+| Lander without propellant | 10 t, with 20 % growth allowance |
+| Engines | Four of 89 kN. Two shut down for the last part of the landing |
+| Cargo on the ground | **29 t** |
 
-| Failure | Capsule's lead after 3 s | After 6 s | Largest fireball radius |
+An earlier estimate of 35 t left out the weight of legs, frame and electronics. Four people could not go and come back on one of these: that needs about 31 t on the ground ([RESULTS_moon-lander.md](../RESULTS_moon-lander.md)).
+
+## Crew: do not launch people on BSS-H yet
+
+An escape capsule on the nose can outrun the fireball, but **not a blast that comes without warning.** The motors need time to pull it clear.
+
+| Escape motors | Warning needed on the pad | At peak air pressure | Just before staging |
 |---|---|---|---|
-| On the pad | 397 m | 1,283 m | 472 m |
-| Peak air pressure | 292 m | 958 m | 414 m |
-| Just before staging | 416 m | 1,507 m | 308 m |
+| 9 g | 2.6 s | 2.4 s | 1.5 s |
+| 12 g | 2.2 s | 2.0 s | 1.3 s |
+| 15 g | 2.0 s | 1.8 s | 1.1 s |
 
-A fireball takes several seconds to reach full size, so the capsule should stay ahead of it. The blast wave and flying debris travel faster and are not worked out yet. The ride peaks at about 10 g. The capsule leaves 134 t for cargo inside the 150 t crew limit. The ship cannot pull itself clear, because its engines push with less than its own weight ([RESULTS_crew-escape.md](../RESULTS_crew-escape.md)).
+With no warning, the blast reaches the capsule at far more than it could take. Some failures build up slowly enough to be detected, such as a leak or an engine going wrong. A sudden tank burst may not be. Flying pieces add to the risk: about a 6 % chance of a hit at 500 m.
+
+The blast is estimated with the [US launch-site safety rule](https://www.govinfo.gov/content/pkg/CFR-2010-title14-vol4/pdf/CFR-2010-title14-vol4-part420-appE.pdf) for hydrogen and oxygen, which counts a full BSS-H as 602 t of TNT. Real explosions are usually weaker. The capsule is assumed to take 50 kPa, which has not been designed ([RESULTS_crew-blast.md](../RESULTS_crew-blast.md), [RESULTS_crew-escape.md](../RESULTS_crew-escape.md)).
+
+**The rule for now:** BSS-H carries cargo only. Crews go up on a smaller rocket with a proven escape system and board in orbit. If BSS-H builds a long safe record, a 16 t capsule with 12 g motors is the starting point.
 
 ## Where it could beat Starship V3
 
@@ -169,6 +185,6 @@ A fireball takes several seconds to reach full size, so the capsule should stay 
 
 ## Next work
 
-1. Blast wave and debris reaching the escape capsule.
-2. Vibration, and how steering and sloshing act on each other.
-3. A Moon cargo lander built around the 35 t figure.
+1. Vibration, and how steering and sloshing act on each other.
+2. Early-warning sensors: how many failures give two seconds of notice.
+3. What to put on the Moon with 29 t.
