@@ -123,6 +123,31 @@ Starship is at $92 on the same formula, so BSS-H needs every step to win. With a
 
 **What the numbers rest on.** Hydrogen at $8.78 a kg is NASA's [November 2025 contract](https://www.globalhydrogenreview.com/hydrogen/25112025/nasa-awards-liquid-hydrogen-supply-contracts/), $147.2 million for 16,760 t. Starship's $90 million build cost is [an outside model](https://www.thepricer.org/how-much-does-spacex-starship-cost/), since SpaceX does not publish one. The BSS-H build cost of $284 million is our guess, and could easily be off by half. Development cost is left out for all three ([RESULTS_cost.md](../RESULTS_cost.md), [RESULTS_cost-down.md](../RESULTS_cost-down.md), [RESULTS_catch.md](../RESULTS_catch.md)).
 
+## What it is best at: one launch, no refuelling
+
+A hydrogen/oxygen stage rides in the bay and does the rest. Starship is given the same kind of stage inside its own 100 t.
+
+| One launch sends | BSS-H | BSS-H, heavy case | Starship V3 |
+|---|---|---|---|
+| Toward the Moon | 79 t | 35 t | 42 t |
+| Landed on the Moon | 35 t | 15 t | 18 t |
+| Geostationary orbit | 59 t | 26 t | 31 t |
+| Toward Mars | 69 t | 31 t | 37 t |
+
+SpaceX plans to refuel Starship in orbit, which would let it send far more than this, using several tanker flights. That has not been done yet. If every BSS-H part comes out heavy, this lead disappears ([RESULTS_beyond-orbit.md](../RESULTS_beyond-orbit.md)).
+
+## Crew escape
+
+Six people ride in a 16 t capsule on the nose. It has its own solid motors, heat shield and parachutes, so it can also bring them home if the ship cannot land.
+
+| Failure | Capsule's lead after 3 s | After 6 s | Largest fireball radius |
+|---|---|---|---|
+| On the pad | 397 m | 1,283 m | 472 m |
+| Peak air pressure | 292 m | 958 m | 414 m |
+| Just before staging | 416 m | 1,507 m | 308 m |
+
+A fireball takes several seconds to reach full size, so the capsule should stay ahead of it. The blast wave and flying debris travel faster and are not worked out yet. The ride peaks at about 10 g. The capsule leaves 134 t for cargo inside the 150 t crew limit. The ship cannot pull itself clear, because its engines push with less than its own weight ([RESULTS_crew-escape.md](../RESULTS_crew-escape.md)).
+
 ## Where it could beat Starship V3
 
 - **Payload:** 3.6 % of liftoff mass, against about 1.9 % (100 t of about 5,300 t).
@@ -144,6 +169,6 @@ Starship is at $92 on the same formula, so BSS-H needs every step to win. With a
 
 ## Next work
 
-1. Cutting cost: catching the booster at the pad instead of at sea, and cheaper tanks.
+1. Blast wave and debris reaching the escape capsule.
 2. Vibration, and how steering and sloshing act on each other.
-3. A safe way down with a full load aboard.
+3. A Moon cargo lander built around the 35 t figure.
