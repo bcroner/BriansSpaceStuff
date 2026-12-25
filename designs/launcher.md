@@ -37,15 +37,30 @@ The earlier design could not do this. It parted at 3.18 km/s and kept too little
 
 | Check | Result | Limit |
 |---|---|---|
-| Booster tanks | 109 t | 113 t allowed in the mass estimate |
+| Booster tanks | 112 t | 113 t allowed in the mass estimate |
 | Thrust frame, mounts and pipes | 71 t | 81 t allowed |
 | Engine tilt to hold straight in a 75 m/s side gust | 1.6 degrees, using 19 of 37 engines | Large engines usually swivel 6 to 10 degrees |
 
 **The oxygen tank stays on top.** Putting it at the bottom would save about 40 t of tank, but the engines would then have to tilt 4.0 degrees in the same gust, which uses up most of the reserve.
 
-**Sloshing.** Up to 530 t of oxygen can swing sideways about once every three seconds. Ring baffles calm it: one every 1.5 m in the oxygen tank and every 2 m in the hydrogen tank, 14 t in all. The tank check sets aside 18 t for baffles, joints and supports, so this is tight ([RESULTS_sloshing.md](../RESULTS_sloshing.md)).
+**Sloshing.** Up to 530 t of oxygen can swing sideways about once every three seconds. Ring baffles calm it, and with the oxygen on top they are not optional: without them the swaying barely dies away once steering is added. The layout is now:
 
-These are hand calculations. Vibration, and how sloshing and steering act on each other, are not covered ([RESULTS_structure.md](../RESULTS_structure.md), [RESULTS_booster-frame.md](../RESULTS_booster-frame.md)).
+| Tank | Rings, 0.4 m wide | Mass |
+|---|---|---|
+| Oxygen | 20, one every 0.85 m | 8.1 t |
+| Hydrogen | 11, in the lowest 12 m and from 20 to 30 m up | 4.5 t |
+
+That is 12.6 t, down from 14, and it more than doubles the damping, from 1.4 % to 3.1 %. The gain comes from moving rings to where they matter: only 33 t of hydrogen swings. Damping falls for small swings, to 1.7 % at 0.1 m ([RESULTS_baffles.md](../RESULTS_baffles.md), [RESULTS_sloshing.md](../RESULTS_sloshing.md)).
+
+**Bending.** The whole rocket bends about once a second: 0.94 Hz at liftoff and 1.28 Hz before staging. That is 8 times faster than the steering beat and 2.8 times faster than the sloshing, a little under the usual rules of thumb of ten and three. The steering computer will need a filter so that it does not feed the bending.
+
+**The hydrogen tank wall was too weak. Now fixed.** The first tank check used the thrust at liftoff, but thrust grows as the air thins. The wall fell 3 % short at peak air pressure in calm air, and 19 % short in a 75 m/s side gust. **The hydrogen tank now holds 4.0 bar of gas instead of 2.5**, which holds the wall in shape with 5 % to spare. The tanks go from 109 to 112 t of the 113 t allowed. About 2.5 t more gas stays in the tank, which costs roughly 1 t of payload that the 184 t figure does not yet include. Thickening the wall instead would have added 38 t ([RESULTS_bending.md](../RESULTS_bending.md)).
+
+**Lengthwise shaking.** The oxygen pipes surge at 8.1 Hz, and the rocket's own lengthwise beat rises from 6.8 to 10.1 Hz as it empties. They would match partway up, which can grow until it destroys a rocket. The fix is an old one: a 150 litre gas cushion at the foot of each of the four oxygen pipes. **It is now part of the design.**
+
+**Noise.** About 160 dB at the payload bay at liftoff, or about 150 dB with a water deluge and 135 dB inside. Satellites are commonly tested to around 140 dB ([RESULTS_vibration.md](../RESULTS_vibration.md)).
+
+These are hand calculations and simple models ([RESULTS_structure.md](../RESULTS_structure.md), [RESULTS_booster-frame.md](../RESULTS_booster-frame.md)).
 
 ## Heat on the way down
 
@@ -162,7 +177,17 @@ With no warning, the blast reaches the capsule at far more than it could take. S
 
 The blast is estimated with the [US launch-site safety rule](https://www.govinfo.gov/content/pkg/CFR-2010-title14-vol4/pdf/CFR-2010-title14-vol4-part420-appE.pdf) for hydrogen and oxygen, which counts a full BSS-H as 602 t of TNT. Real explosions are usually weaker. The capsule is assumed to take 50 kPa, which has not been designed ([RESULTS_crew-blast.md](../RESULTS_crew-blast.md), [RESULTS_crew-escape.md](../RESULTS_crew-escape.md)).
 
-**The rule for now:** BSS-H carries cargo only. Crews go up on a smaller rocket with a proven escape system and board in orbit. If BSS-H builds a long safe record, a 16 t capsule with 12 g motors is the starting point.
+**How often would there be time?** NASA's review of more than 30 accidents found that [about 18 % gave under half a second](https://ntrs.nasa.gov/api/citations/20150002597/downloads/20150002597.pdf), and one took nearly a minute. A curve drawn through those two facts gives:
+
+| Moment | Explosions too fast for a 12 g capsule |
+|---|---|
+| On the pad | 54 % (48 to 65 %) |
+| At peak air pressure | 52 % (46 to 62 %) |
+| Just before staging | 42 % (38 to 50 %) |
+
+Stronger motors barely help: 15 g cuts these by 2 to 4 points. In another NASA review, [24 of 52 failed US launches](https://ntrs.nasa.gov/api/citations/20170009844/downloads/20170009844.pdf) were destroyed on the way up. Put together, about one BSS-H failure in four would kill the crew. The curve is our own guess between two points, and NASA calls its own warning times partly subjective ([RESULTS_warning-time.md](../RESULTS_warning-time.md)).
+
+**The rule for now:** BSS-H carries cargo only. Crews go up on a smaller rocket with a proven escape system and board in orbit. Our target is to lose a crew in no more than 1 climb in 500. That allows 1 failed launch in 119, and showing it takes about **356 launches in a row without a failure**. A 16 t capsule with 12 g motors is the starting point.
 
 ## Where it could beat Starship V3
 
@@ -185,6 +210,6 @@ The blast is estimated with the [US launch-site safety rule](https://www.govinfo
 
 ## Next work
 
-1. Vibration, and how steering and sloshing act on each other.
-2. Early-warning sensors: how many failures give two seconds of notice.
-3. What to put on the Moon with 29 t.
+1. Rerun the payload with the 4 bar hydrogen tank and the new baffles.
+2. A steering filter that ignores the bending.
+3. Splitting the propellant with stronger bulkheads, so a burst tank gives more warning.

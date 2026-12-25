@@ -37,6 +37,10 @@ def main():
         want.append((page, f"| {b} | {row(out, a)[2]} t |"))
     sats = re.search(r"racks: (\d+) satellites", read("RESULTS_broadband.md"))[1]
     want += [(bench, f"{sats} Tbit/s ("), (read("designs/satellites.md"), f"| Per BSS-H launch | {sats}.")]
+    warn, bend = read("RESULTS_warning-time.md"), read("RESULTS_bending.md")
+    want += [(page, f"about **{re.search(r'about (\d+) launches in a row', warn)[1]} launches in a row"),
+             (page, f"{re.search(r'gas in the hydrogen tank, ([0-9.]+) bar in all', bend)[1]} bar of gas instead of 2.5"),
+             (page, f"That is {re.search(r'- total ([0-9.]+) t', read('RESULTS_baffles.md'))[1]} t, down from 14")]
     bad = [w for t, w in want if w not in t]
     for w in bad:
         print("MISSING:", w)

@@ -46,6 +46,11 @@ BSS-V is left out because its engine has no supporting evidence yet.
 | 24 Dec 2026 | Crew escape, `model/crew_escape.py` | Capsule outruns the fireball. Blast wave not checked |
 | 24 Dec 2026 | Blast check, `model/crew_blast.py` | Capsule needs about 2 s of warning. BSS-H is cargo only for now |
 | 24 Dec 2026 | Moon lander, `model/moon_lander.py` | 29 t landed, not 35 t |
+| 24 Dec 2026 | Vibration, `model/vibration.py` | Oxygen pipes would have shaken the rocket apart. Fixed with gas cushions |
+| 24 Dec 2026 | Moon base, `model/moon_base.py` | Home, power and ice plant for four in four landings |
+| 24 Dec 2026 | Baffles, `model/baffles.py` | Twice the damping for less mass: 12.6 t, not 14 |
+| 24 Dec 2026 | Bending, `model/bending.py` | Hydrogen tank wall was 19 % too weak in a gust. Fixed with 4 bar of gas |
+| 24 Dec 2026 | Warning time, `model/warning_time.py` | About half of explosions come too fast to escape. 356 clean launches before crews |
 | 23 Dec 2026 | Broadband satellite sized, `model/broadband.py` | BSS-L reaches 1 Tbit/s at about 1,150 kg |
 
 **Why the launcher figure rose.** The first estimate charged BSS-H the same total climb losses as Delta IV Medium. That rocket has a very weak upper stage, so it loses far more to gravity than BSS-H would. The simulation flies each rocket with its own thrust. It overshoots both check rockets by about 10 %, so BSS-H pays a 368 m/s penalty, which is the larger of the two errors.
